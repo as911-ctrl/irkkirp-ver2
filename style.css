@@ -1,0 +1,2699 @@
+  /* БРОНЯ ОТ БОКОВОГО СКРОЛЛА И ВЫЛЕТА КОНТЕНТА */
+html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important; 
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+*, *:before, *:after {
+    box-sizing: border-box !important;
+}
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; background: #0b0f19; color: #f8fafc; overflow-x: hidden; }
+
+/* ШАПКА */
+.glass-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 70px !important;
+    background: rgba(20, 24, 33, 0.7) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    z-index: 99999 !important;
+    display: flex !important;
+    justify-content: space-between !important; 
+    align-items: center !important;
+    padding: 0 40px !important; 
+    box-sizing: border-box !important;
+}
+/* ЛОГОТИП: centr kirpicha */
+.logo {
+    font-size: 30px !important; /* ТУТ УВЕЛИЧИЛИ! Буквы станут массивными и пафосными */
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase;
+    margin: 0 !important;
+    line-height: 1.1 !important; /* Поджимаем межстрочный интервал для плотности */
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.1), 
+                 0 0 40px rgba(225, 29, 72, 0.2) !important;
+}
+.logo span {
+    color: #e11d48 !important; /* Насыщенный кирпичный клинкер */
+    font-weight: 300 !important; /* Контраст толщины букв */
+    margin-left: 4px;
+}
+/* ЛОГОТИП С АНИМИРОВАННЫМ СЛОВОМ "ИРКУТСК"*/
+.logo-container {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important; /* Текст вплотную к картинке */
+    text-decoration: none !important;
+    position: relative !important;
+}
+/* слово ИРКУТСК под названием */
+.logo-city {
+    font-size: 12px !important; 
+    font-weight: 800 !important;
+    letter-spacing: 7px !important; 
+    text-transform: uppercase;
+    margin-top: 6px !important; 
+    margin-left: 2px !important;
+    
+    background: linear-gradient(90deg, #ffffff, #e11d48, #ffffff);
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shineCity 4s linear infinite !important;
+}
+
+/* Анимация движения перелива для города */
+@keyframes shineCity {
+    0% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+    100% { background-position: 0% center; }
+}
+
+/* Настройки logotip здания */
+.header-logo-img {
+    height: 64px !important; /* Наш крупный премиальный размер */
+    width: auto !important;
+    position: relative !important;
+    z-index: 2 !important;
+    margin: 0 !important;
+    
+    /* МАГИЯ ИДЕАЛЬНОГО ЦЕНТРИРОВАНИЯ: */
+    /* Накладываем три слоя тени строго по контуру здания: бело-красное ядро и мягкий клинкерный ореол */
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6))
+            drop-shadow(0 0 15px rgba(225, 29, 72, 0.8))
+            drop-shadow(0 0 35px rgba(139, 38, 38, 0.4)) !important;
+            
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+
+/* Эффект интерактива: при наведении мышки здание аккуратно пружинит вверх */
+.logo-container:hover .header-logo-img {
+    transform: scale(1.03) translateY(-1px) !important;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8))
+            drop-shadow(0 0 25px rgba(225, 29, 72, 0.95))
+            drop-shadow(0 0 50px rgba(139, 38, 38, 0.6)) !important;
+}
+
+/* Блок, который держит название "Центр Кирпича" и "Иркутск" в два ряда */
+.logo-text-block {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+/* НАВИГАЦИЯ: Минимализм и стиль */
+.header-nav-menu {
+    display: flex !important;
+    flex-direction: row !important; /* Строго в ряд на компах! */
+    gap: 25px !important;
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Свойства для самих текстовых ссылок на компьютерах */
+.header-nav-menu li a {
+    color: #ffffff !important; 
+    text-decoration: none !important; 
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.8px !important;
+    text-transform: uppercase !important;
+    transition: color 0.3s ease !important; 
+}
+
+/* Дорогой красный ховер при наведении мышки на ПК */
+.header-nav-menu li a:hover {
+    color: #e11d48 !important;
+}
+
+/* Правый блок контактов на ПК */
+.header-contacts {
+    display: flex !important;
+    align-items: center !important;
+    gap: 30px !important;
+}
+
+/* Твой неоновый телефон */
+.phone-link {
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-weight: 800 !important;
+    font-size: 17px !important; 
+    letter-spacing: 0.5px !important;
+    transition: all 0.3s ease !important;
+}
+.phone-link:hover {
+    color: #e11d48 !important;         
+    transform: scale(1.02) !important; 
+    text-shadow: 0 0 15px rgba(225, 29, 72, 0.5) !important; 
+}
+
+/* На компах кнопка бургера намертво скрыта, чтобы не мешаться */
+.burger-menu-btn {
+    display: none !important;
+}
+
+
+/* ==========================================================================
+   📱 МОБИЛЬНЫЙ АДАПТИВ (ВКЛЮЧАЕТСЯ СТРОГО НА СМАРТФОНАХ)
+========================================================================== */
+@media (max-width: 768px) {
+    /* Разжимаем коробку шапки на мобилке, чтобы не было обрезки */
+    .glass-header, 
+    .header-nav {
+        overflow: visible !important; 
+        height: auto !important; 
+    }
+
+    /* Показываем бургер (три полоски) строго на телефонах */
+    .burger-menu-btn {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        width: 26px !important;
+        height: 18px !important;
+        cursor: pointer !important;
+        position: relative !important;
+         z-index:1000000001 !important; /* Поверх шоколадных кнопок */
+    }
+
+    .burger-menu-btn span {
+        width: 100% !important;
+        height: 2px !important;
+        background-color: #ffffff !important;
+        border-radius: 2px !important;
+    }
+
+    /* На телефонах скрываем длинный телефон, чтобы освободить место */
+    .header-contacts {
+        display: none !important;
+    }
+
+    /* 🔥 ВОТ ТЕПЕРЬ МОБИЛЬНАЯ ШТОРКА СИДИТ ТУТ И НЕ МЕШАЕТ КОМПЬЮТЕРАМ! */
+   .header-nav-menu{
+    position: fixed !important;
+    top: 56px !important;
+    right: 0 !important;
+    width: min(320px, 85vw) !important;
+    max-width: none !important;
+    height: calc(100vh - 56px) !important;
+
+    background:rgba(9,13,22,.97);
+    backdrop-filter:blur(18px);
+
+    border-left:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+        -25px 0 60px rgba(0,0,0,.65);
+
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+
+    padding: 18px 28px !important;
+
+    gap: 0 !important;
+
+    transform: translateX(110%);
+    visibility: hidden;
+    pointer-events: none;
+    overflow-y: auto;
+    transition: transform .45s cubic-bezier(.23,1,.32,1), visibility 0s linear .45s;
+
+    z-index:999999990;
+}
+.header-nav-menu.active{
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+.menu-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    backdrop-filter:blur(5px);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.35s;
+
+    z-index:999999980;
+
+}
+
+.menu-overlay.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+.header-nav-menu li{
+    width: 100% !important;
+    list-style:none;
+}
+
+.header-nav-menu li a{
+
+    display: flex !important;
+    align-items: center !important;
+
+    width: 100% !important;
+
+    padding: 16px 0 !important;
+
+    color:#fff;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    letter-spacing:.6px;
+
+    border-bottom:1px solid rgba(255,255,255,.06);
+
+    transition:.25s;
+}
+
+.header-nav-menu li a:hover{
+
+    color:#e11d48;
+
+    padding-left:14px;
+
+    border-bottom:1px solid rgba(225,29,72,.35);
+
+}
+}
+
+/* инженерный фон */
+.hero-cinema {
+    position: relative;
+    width: 100%;
+    height: 100vh !important; 
+    min-height: 650px !important;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    box-sizing: border-box;
+    overflow: hidden;
+    
+    /* БАЗОВЫЙ ЦВЕТ: Глубокий антрацит элитного клинкера */
+    background-color: #080b12 !important;
+    
+    /* СЛОЖНАЯ МАТЕМАТИКА 3D-ШВОВ:
+       Сочетаем светлые фаски, глубокие тени под каждым кирпичом и благородный магматический перелив */
+    background-image: 
+        /* 1. Светлый блик сверху шва (создает эффект объемной выпуклости раствора) */
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        
+        /* 2. Глубокая тень снизу и справа от каждого кирпича (выталкивает кирпич вперед в 3D) */
+        linear-gradient(90deg, transparent 119px, rgba(0, 0, 0, 0.6) 120px),
+        linear-gradient(transparent 44px, rgba(0, 0, 0, 0.6) 45px),
+        
+        /* 3. Фирменный красно-коричневый перелив обжига с нагаром */
+        linear-gradient(135deg, rgba(139, 38, 38, 0.15) 0%, rgba(92, 44, 38, 0.18) 50%, rgba(8, 11, 18, 0.95) 100%) !important;
+    
+    /* Жестко задаем классические пропорции клинкерного кирпича в сетке */
+    background-size: 120px 45px, 120px 45px, 120px 45px, 120px 45px, 100% 100% !important;
+    
+    /* Запускаем наше пафосное "дыхание" фона, которое теперь завязано на 3D-смещение */
+    animation: brickFlash3D 12s ease-in-out infinite alternate !important;
+    
+    /* Добавляем плавность для нашего интерактивного параллакса за мышкой */
+    transition: background-position 0.1s ease-out !important;
+}
+
+/* АНИМАЦИЯ: Живой перелив флэш-обжига по швам и граням */
+@keyframes brickFlash3D {
+    0% { 
+        background-position: 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0% 50%; 
+        filter: contrast(1) brightness(1); 
+    }
+    50% { 
+        /* Имитируем кирпичную перевязку (смещение швов вразбежку наполовину кирпича — 60px и 22px) */
+        background-position: 60px 0px, 0px 22px, 60px 0px, 0px 22px, 50% 100%; 
+        filter: contrast(1.12) brightness(1.08); /* Кирпичная стена начинает дорого "играть" тенями */
+    }
+    100% { 
+        background-position: 0px 0px, 0px 0px, 0px 0px, 0px 0px, 100% 50%; 
+        filter: contrast(1) brightness(1); 
+    }
+}
+
+/*ВСТРОЕННЫЙ ПРЕМИУМ-ДОМ С КЛИНКЕРНЫМ ОТСВЕЧИВАНИЕМ */
+
+.hero-overlay-content {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 1400px !important;
+    margin: 80px auto 0 auto !important; /* Увеличили зазор от шапки */
+    gap: 40px !important;
+}
+
+/* Левая текстовая часть занимает 55% ширины */
+.hero-text-side {
+    flex: 0 0 45% !important;
+    max-width: 45% !important;
+    text-align: left !important;
+    position: relative;
+    z-index: 15;
+}
+
+/* Правая часть с домом  */
+.hero-image-side {
+    flex: 0 0 60% !important; /* УВЕЛИЧИЛИ! Колонку сделали шире */
+    max-width: 60% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    position: relative !important;
+}
+
+/* МАГИЯ СВЕЧЕНИЯ: Зажигаем пафосный красный просвет за домом */
+.hero-image-side::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 700px !important; 
+    height: 550px !important; 
+    
+    /* ИСПРАВЛЕНО: Заменили кислотный неон на глубокий терракотово-магматический перелив печи обжига */
+    background: radial-gradient(circle, 
+        rgba(255, 255, 255, 0.7) 0%,     /* Белый центр прожектора оставляем для блеска */
+        rgba(185, 28, 28, 0.55) 25%,     /* Глубокий, насыщенный кирпично-красный цвет */
+        rgba(127, 29, 29, 0.25) 55%,     /* Теплый темно-бордовый ореол затухания */
+        transparent 75%) !important;
+        
+    filter: blur(45px) !important; 
+    z-index: 1 !important;
+    pointer-events: none !important;
+}
+/* НАСТРОЙКИ КАРТИНКИ ДОМА С АНИМАЦИЕЙ ПАРЕНИЯ */
+.premium-house-img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 650px !important;
+    height: auto !important;
+    object-fit: contain !important;
+    position: relative !important;
+    z-index: 5 !important;
+    
+    /* ИСПРАВЛЕНО: Тень вокруг дома теперь тоже горит благородным терракотовым огнем */
+    filter: drop-shadow(0 0 20px rgba(185, 28, 28, 0.45)) 
+            drop-shadow(0 30px 60px rgba(0, 0, 0, 0.85)) !important;
+            
+    animation: houseFloat 6s ease-in-out infinite alternate !important;
+}
+
+/* Анимация парения дома (эффект Webflow) */
+@keyframes houseFloat {
+    0% {
+        transform: translateY(0px);
+    }
+    100% {
+        transform: translateY(-12px); /* Дом плавно приподнимается на 12 пикселей */
+    }
+}
+
+/*РЕДИЗАЙН ГЛАВНЫХ КНОПОК ПОД СТИЛЬ КИРПИЧА */
+
+/* Кнопка 1: "Смотреть продукцию" */
+.btn-gradient {
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 16px 36px !important;
+    height: 54px !important;
+    box-sizing: border-box !important;
+    border: none !important;
+    border-radius: 8px !important;
+    
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+
+    /* СЛОЖНЫЙ ГРАДИЕНТ: перелив от благородного темно-терракотового 
+       через кофейно-коричневый к антрацитово-серому угольному нагару */
+    background: linear-gradient(135deg, #8b2626 0%, #5c2c26 50%, #2e2629 100%) !important;
+    
+    /* Сдержанная глубокая тень вместо яркого неонового свечения */
+    box-shadow: 0 6px 20px rgba(92, 44, 38, 0.4) !important;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Эффект при наведении: перелив плавно смещается, имитируя игру света на кирпиче */
+.btn-gradient:hover {
+    transform: translateY(-3px) !important;
+    background: linear-gradient(135deg, #a23131 0%, #6e352d 50%, #403438 100%) !important;
+    box-shadow: 0 12px 25px rgba(92, 44, 38, 0.6) !important;
+}
+
+/* Кнопка 2: "Рассчитать объем дома"*/
+.btn-outline {
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 16px 36px !important;
+    height: 54px !important;
+    box-sizing: border-box !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    
+    /* Убираем обычную рамку, делаем красивый мягкий переливающийся фон */
+    border: none !important;
+    background: linear-gradient(135deg, #2e2629 0%, #5c2c26 50%, #2e2629 100%) !important;
+    background-size: 200% 200% !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+    
+    /* Запускаем постоянную анимацию перелива для кнопки */
+    animation: waveButton 5s ease infinite !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-outline:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 10px 25px rgba(92, 44, 38, 0.4) !important;
+}
+
+/* Анимация волны-перелива на кнопке */
+@keyframes waveButton {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+/*УЛЬТРАСОВРЕМЕННЫЙ РЕСТАЙЛИНГ БЛОКА ПРЕИМУЩЕСТВ (BENTO)*/
+.bento-section {
+    padding: 40px 8% !important; /* Уменьшили отступы сверху и снизу с 100px до 40px */
+    background: #0b0f19 !important;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* ЗАГОЛОВОК: Сделали аккуратнее, чтобы не занимал много места */
+.section-title h2 {
+    font-size: 32px !important; /* Уменьшили с 42px до аккуратных 32px */
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    letter-spacing: -0.5px !important;
+    margin-top: 0 !important;
+    margin-bottom: 6px !important; /* Минимальный зазор */
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.05) !important;
+}
+
+/* ПОДЗАГОЛОВОК: Прижали ближе к карточкам */
+.section-title p {
+    font-size: 15px !important; /* Сделали чуть изящнее */
+    font-weight: 600 !important;
+    color: #94a3b8 !important;
+    margin-top: 0 !important;
+    margin-bottom: 30px !important; /* Сократили отступ до карточек в 2 раза */
+}
+
+/* СЕТКА BENTO: Сжали вертикальные зазоры */
+.brick-bento-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 15px 25px !important; /* Уменьшили зазор между строками до 15px */
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+}
+
+/* ТОНКИЕ КАРТОЧКИ ПЛАШЕЧНОГО ТИПА */
+.bento-card {
+    background: rgba(30, 41, 59, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 16px !important; /* Чуть уменьшили скругление под стать компактности */
+    
+    /* КРИТИЧЕСКИ ВАЖНО: сделали карточки тонкими плашками */
+    padding: 16px 24px !important; /* Уменьшили внутренние отступы карточки в 2 раза */
+    min-height: auto !important; /* Сбрасываем любую лишнюю высоту */
+    box-sizing: border-box !important;
+    
+    display: flex !important;
+    align-items: center !important; /* Элементы строго по центру по вертикали */
+    gap: 18px !important; /* Сблизили иконку и текст */
+    text-align: left !important;
+    
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                border-color 0.3s ease, 
+                box-shadow 0.3s ease !important;
+}
+
+/* Модификатор для широких карточек (1, 4 и 5) */
+.bento-card.bento-wide {
+    grid-column: span 2 !important;
+    width: 100% !important;
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.45), rgba(15, 23, 42, 0.75)) !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3) !important;
+}
+
+.bento-card:hover {
+    transform: translateY(-3px) !important; /* Легкое изящное пружинение */
+    background: rgba(30, 41, 59, 0.55) !important;
+    border-color: rgba(225, 29, 72, 0.25) !important;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* КОМПАКТНЫЕ КРУГЛЫЕ ИКОНКИ */
+.bento-icon-circle {
+    width: 44px !important; /* Уменьшили диаметр кружка с 56px до 44px */
+    height: 44px !important;
+    background: linear-gradient(135deg, #8b2626 0%, #5c2c26 100%) !important;
+    box-shadow: 0 4px 10px rgba(92, 44, 38, 0.2) !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    font-size: 20px !important; /* Пропорционально уменьшили эмодзи внутри */
+    flex-shrink: 0 !important;
+}
+
+/* Текстовая начинка */
+.bento-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.bento-info h3 {
+    font-size: 16px !important; /* Уменьшили размер заголовка карточки для плотности */
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    margin-top: 0 !important;
+    margin-bottom: 4px !important; /* Минимальный зазор до описания */
+}
+
+.bento-info p {
+    font-size: 13px !important; /* Текст стал капельку компактнее */
+    line-height: 1.5 !important; /* Плотный аккуратный интервал */
+    color: #cbd5e1 !important;
+    margin: 0 !important;
+}
+
+/* ОБНОВЛЕННАЯ СЕТКА КАТАЛОГА НА 4 КАРТОЧКИ В РЯД */
+
+.premium-catalog-section {
+    padding: 25px 0 60px 0 !important;
+    background: #030c20 !important;
+    text-align: center;
+    scroll-margin-top: 120px !important; 
+}
+
+/* СЕТКА: Заставляет ровно 4 карточки встать на одну горизонтальную линию */
+.showcase-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important; /* ТУТ ИЗМЕНИЛИ НА 4 КОЛОНКИ */
+    gap: 20px !important; /* Сделали зазоры чуть компактнее (20px вместо 30px) */
+    max-width: 1400px !important; /* Расширили максимальный масштаб до 1400px */
+    margin: 0 auto !important;
+}
+
+/* ОБНОВЛЕННЫЙ СТИЛЬ КАРТОЧКИ ТОВАРА */
+.showcase-card {
+    background: rgba(30, 41, 59, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 20px !important; /* Чуть аккуратнее скругление */
+    overflow: hidden !important;
+    text-align: left !important;
+    display: flex !important;
+    flex-direction: column !important;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                border-color 0.4s ease, 
+                box-shadow 0.4s ease !important;
+}
+
+.showcase-card:hover {
+    transform: translateY(-6px) !important;
+    background: rgba(30, 41, 59, 0.5) !important;
+    border-color: rgba(139, 38, 38, 0.3) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Контейнер под изображение */
+.showcase-img-box {
+    width: 100% !important;
+    height: 180px !important;
+    background: #060910 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    position: relative !important;
+    margin-bottom: 15px !important; /* УВЕЛИЧИЛИ ЗАЗОР! Теперь картинка никогда не налезет на цену */
+    overflow: hidden !important;
+}
+
+.brick-texture-overlay {
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(135deg, rgba(139, 38, 38, 0.15) 0%, rgba(11, 15, 25, 0.6) 100%) !important;
+    z-index: 1;
+}
+
+.brick-fallback-icon {
+    font-size: 34px !important;
+    z-index: 2;
+    opacity: 0.3;
+}
+
+/* Информационный блок */
+.showcase-info {
+    padding: 15px 22px 25px 22px !important; /* Сделали падинги просторными */
+    flex-grow: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    text-align: left !important;
+    box-sizing: border-box !important;
+}
+
+.showcase-meta {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #64748b !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    display: block !important;
+    margin-bottom: 8px !important;
+}
+
+.showcase-info h3 {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    margin: 6px 0 10px 0 !important;
+    line-height: 1.3 !important;
+    min-height: 42px !important; /* Держит ровную высоту заголовка в две строчки */
+}
+.catalog-brick-price-tag {
+    font-size: 20px !important; /* Слегка скорректировали размер для баланса */
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    margin: 5px 0 12px 0 !important; /* Свободные зазоры сверху и снизу */
+    display: block !important;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.1) !important;
+}
+
+.showcase-info p {
+    font-size: 13px !important; /* Текст стал капельку компактнее, чтобы не было рваных строк */
+    line-height: 1.5 !important;
+    color: #94a3b8 !important;
+    margin: 0 !important;
+}
+
+/*КНОПКА ОТКРЫТЬ ВЕСЬ КАТАЛОГ С ПЕРЕЛИВОМ */
+.catalog-action-block {
+    margin-top: 45px !important;
+}
+
+.btn-view-all {
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 16px 40px !important;
+    height: 54px !important;
+    box-sizing: border-box !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #8b2626 0%, #5c2c26 50%, #2e2629 100%) !important;
+    background-size: 200% 200% !important;
+    box-shadow: 0 6px 20px rgba(92, 44, 38, 0.3) !important;
+    animation: waveButton 6s ease infinite !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-view-all:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 12px 25px rgba(92, 44, 38, 0.5) !important;
+}
+
+/*ОТЗЫВЫ КЛИЕНТОВ*/
+.premium-testimonials-section {
+    padding: 90px 8% 15px 8% !important; 
+    text-align: center !important; /* Включаем центрирование для всего блока */
+    
+    /* ГЛЯНЦЕВЫЙ КРАСНЫЙ ПЕРЕЛИВ НА ФОНЕ: 
+       Мягкое свечение дорогого обожженного кирпича по центру секции */
+    background: radial-gradient(circle at center, #2d1316 0%, #11090b 60%, #0b0f19 100%) !important;
+    
+    position: relative;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Переносим текстовый блок заголовков строго по центру */
+.testimonials-header-block {
+    max-width: 800px !important; /* Немного сузили для красивого баланса по центру */
+    margin: -60px auto 25px auto !important; 
+    text-align: center !important; /* Текст встаёт строго по центру */
+}
+
+.testimonials-header-block h2 {
+    font-size: 35px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    letter-spacing: -0.5px !important;
+    margin: 0 0 12px 0 !important;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.testimonials-header-block p {
+    font-size: 16px !important;
+    color: #94a3b8 !important; /* Сделали подзаголовок чуть светлее и читабельнее */
+    font-weight: 500 !important;
+    margin: 0 !important;
+}
+/* СЕТКА: Ровно 3 колонки на ПК для идеального распределения 6 отзывов */
+.reviews-bento-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important; /* 3 колонки */
+    gap: 30px !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+}
+
+/* ДИЗАЙН КАРТОЧКИ ОТЗЫВА (Glassmorphism) */
+.review-brick-card {
+    background: rgba(30, 41, 59, 0.25) !important;
+    border: 1px solid rgba(255, 255, 255, 0.04) !important;
+    border-radius: 24px !important;
+    padding: 35px 30px !important;
+    text-align: left !important; /* Текст внутри отзыва читается слева направо */
+    
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    min-height: 260px !important;
+    box-sizing: border-box !important;
+    
+    /* Добавляем глянец на карточки за счет стеклянного блюра */
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                border-color 0.4s ease, 
+                box-shadow 0.4s ease !important;
+}
+
+/* Эффект при наведении на глянцевом фоне */
+.review-brick-card:hover {
+    transform: translateY(-6px) !important;
+    background: rgba(30, 41, 59, 0.45) !important;
+    border-color: rgba(225, 29, 72, 0.3) !important; /* Клинкерная грань загорается ярче */
+    box-shadow: 0 20px 45px rgba(225, 29, 72, 0.1) !important; /* Мягкий красный отблеск под карточкой */
+}
+
+/* Золотые премиальные звезды */
+.stars-gold {
+    color: #fbbf24 !important;
+    font-size: 16px !important;
+    margin-bottom: 15px !important;
+    letter-spacing: 2px !important;
+}
+
+/* Текст отзыва */
+.review-brick-text {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    color: #94a3b8 !important; /* Мягкий читабельный цвет текста */
+    margin: 0 0 25px 0 !important;
+    flex-grow: 1 !important; /* Выталкивает автора вниз */
+}
+
+/* БЛОК АВТОРА */
+.reviewer-brick-info {
+    display: flex !important;
+    align-items: center !important;
+    gap: 15px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.05) !important; /* Изящная разделительная линия */
+    padding-top: 15px !important;
+}
+
+/* КРУГЛЫЕ АВАТАРКИ */
+.avatar-circle {
+    width: 46px !important;
+    height: 46px !important;
+    
+    /* Наш фирменный благородный красно-коричневый градиент флэш-обжига */
+    background: linear-gradient(135deg, #8b2626 0%, #5c2c26 100%) !important;
+    box-shadow: 0 4px 12px rgba(92, 44, 38, 0.2) !important;
+    
+    border-radius: 50% !important; /* Идеальный круг */
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    font-size: 20px !important;
+    flex-shrink: 0 !important;
+}
+
+.reviewer-brick-meta h4 {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    margin: 0 !important;
+}
+
+.reviewer-brick-meta span {
+    font-size: 12px !important;
+    color: #64748b !important;
+    display: block !important;
+    margin-top: 2px !important;
+}
+
+/* Контейнер-обёртка для кнопки */
+.reviews-action-block {
+    width: 100% !important;
+    text-align: center !important; /* 🌟 ВОТ ОНО! Железно ставит кнопку ровно в центр экрана! */
+    
+    /* Регулируем высоту блока, убираем дыры */
+    margin-top: 35px !important;    /* Поджали повыше к 3-м карточкам отзывов */
+    margin-bottom: 25px !important; /* Убрали прилипание к полу */
+}
+
+/* Сама ссылка-кнопка внутри твоего контейнера */
+.reviews-action-block a {
+    display: inline-block !important; /* Меняем block на inline-block, чтобы сработал text-align */
+    padding: 14px 40px !important;
+    background: #5c251d !important; /* Базовый строгий цвет в покое */
+    color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    text-decoration: none !important;
+    border-radius: 6px !important;
+    transition: all 0.3s ease-in-out !important; /* Плавный переход цвета */
+}
+
+/* Красивый и живой ховер-эффект при наведении курсора мышки */
+.reviews-action-block a:hover {
+    /* Градиент: слева сочный неоново-красный (#ff1e56), а направо плавно гаснет в твой винный (#5c251d) */
+    background: linear-gradient(90deg, #570c1f 0%, #461a1a 45%, #5c251d 100%) !important;
+    
+    transform: translateY(-2px) !important; /* Изящно пружинит вверх */
+    
+    /* Дорогая мягкая неоновая тень под кнопкой при наведении */
+    box-shadow: 0 10px 25px rgba(225, 29, 72, 0.35), 0 8px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+/*ФОРМЫ ЗАПИСИ */
+.custom-form-header {
+    width: 100% !important;
+    text-align: center !important;  /* Железно выравниваем весь текст строго ПО ЦЕНТРУ экрана */
+    margin-top: 35px !important;    /* Тот самый отступ: отодвигаем заголовок вниз от каталога */
+    margin-bottom: 15px !important; /* Делаем воздушную паузу перед полями самой формы */
+}
+
+/* Стиль для больших букв h2 */
+.custom-form-header h2 {
+    font-size: 28px !important;
+    font-weight: 900 !important;
+    color: #ffffff !important;
+    letter-spacing: -0.5px !important;
+    margin: 0 0 12px 0 !important; /* Небольшой зазор до строчки в кавычках */
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Стиль для мелкого подзаголовка p */
+.custom-form-header p {
+    font-size: 14px !important;
+    color: #94a3b8 !important; /* Красивый матовый серебряный цвет */
+    font-weight: 500 !important;
+    margin: 0 !important;
+}
+
+.booking-section {
+    /* ИСПРАВЛЕНИЕ: увеличили верхний отступ со 100px до 150px, чтобы форма отлепилась от верхней линии */
+    padding: 150px 8% 110px 8% !important;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    
+    /* ЭФФЕКТ СВЕТЯЩЕГОСЯ КЛИНКЕРНОГО ЛЬДА (ИГРА СВЕТА НА ЗАДНЕМ ФОНЕ) */
+    background: radial-gradient(circle at 50% 30%, #4a1519 0%, #1c0a0c 45%, #070a12 100%) !important;
+    box-shadow: 0 -15px 50px rgba(0, 0, 0, 0.4);
+}
+/* ДОБАВЛЯЕМ СВЕТОВЫЕ ПРОСВЕТЫ НА ЗАДНИЙ ФОН ДЛЯ ЭФФЕКТА ИГРЫ ЛЬДА */
+.booking-section::before {
+    content: "";
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 300px;
+    background: radial-gradient(ellipse at center, rgba(225, 29, 72, 0.12) 0%, transparent 70%);
+    filter: blur(50px);
+    z-index: 1;
+    pointer-events: none;
+    /* Бесконечная пульсация заднего света, имитирующая игру пламени в толще льда */
+    animation: iceGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes iceGlow {
+    0% { opacity: 0.6; transform: translate(-50%, -50%) scale(0.9); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* Заголовок секции формы */
+.booking-section h2 {
+    position: relative;
+    z-index: 5;
+    font-size: 34px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    letter-spacing: -0.5px !important;
+    margin-bottom: 12px !important;
+}
+
+.booking-subtitle {
+    position: relative;
+    z-index: 5;
+    font-size: 16px !important;
+    color: #94a3b8 !important;
+    margin-bottom: 50px !important; 
+}
+
+/* ГЛАВНЫЙ БЕНТО-БОКС ФОРМЫ (Glassmorphism) */
+.premium-booking {
+    margin: 15px auto 55px auto !important;
+    position: relative;
+    z-index: 10;
+    max-width: 450px !important;
+    background: rgba(15, 23, 42, 0.45) !important; 
+    backdrop-filter: blur(30px) !important;
+    -webkit-backdrop-filter: blur(30px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 24px !important;
+    padding: 45px 35px !important;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5) !important;
+}
+
+.booking-field {
+    width: 100% !important;
+    margin-bottom: 22px !important;
+    position: relative !important;
+}
+
+/* ПОЛЯ ВВОДА */
+.premium-booking input {
+    width: 100% !important;
+    height: 54px !important;
+    box-sizing: border-box !important;
+    padding-left: 20px !important;
+    padding-right: 45px !important;
+    background: rgba(30, 41, 59, 0.5) !important; 
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 12px !important;
+    color: #ffffff !important;
+    outline: none !important;
+    font-size: 15px !important;
+    transition: all 0.3s ease !important;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Заблокированное верхнее поле с именем кирпича */
+#lead-brick-select.lead-readonly-input {
+    cursor: default !important;
+    background: rgba(255, 255, 255, 0.02) !important;
+    border-color: rgba(255, 255, 255, 0.04) !important;
+    color: #94a3b8 !important;
+    
+    /* 🔥 ЖЕСТОКИЙ ФИКС ДЛЯ ДЛИННЫХ НАЗВАНИЙ КИРПИЧЕЙ ЦЕНТРА КИРПИЧА */
+    text-overflow: clip !important; /* Намертво уничтожаем уродские три точки обрезки! */
+    overflow-x: auto !important;    /* Если имя кирпича супер-длинное, застройщик сможет плавно листать его пальцем прямо внутри рамки! */
+    white-space: nowrap !important; /* Держим текст строго в одну аккуратную линию */
+}
+
+
+.premium-booking input:focus {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border-color: #e11d48 !important;
+    box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.2) !important;
+}
+
+.premium-booking input::placeholder { 
+    color: #64748b !important; 
+}
+
+/* КНОПКА С ШОКОЛАДНО-КЛИНКЕРНЫМ ПЕРЕЛИВОМ - Полностью твоя, без изменений */
+.booking-submit {
+    display: block !important;
+    width: 100% !important;
+    height: 56px !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 2px !important;
+    color: #ffffff !important;
+    cursor: pointer !important;
+    position: relative !important;
+    overflow: hidden !important; 
+    box-sizing: border-box !important;
+    
+    background: linear-gradient(135deg, 
+        #2a1012 0%, 
+        #52211b 25%, 
+        #a63228 50%, 
+        #421518 75%, 
+        #1c0a0c 100%) !important;
+    background-size: 300% 300% !important;
+    
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15) inset,
+                0 4px 0 rgba(255, 255, 255, 0.1) inset,
+                0 8px 30px rgba(166, 50, 40, 0.45) !important;
+    
+    animation: liquidWater 4s ease-in-out infinite alternate !important;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    margin-top: 15px !important;
+}
+
+/* 2. НАЗВАНИЯ РАЗДЕЛОВ: 🔥 ИСПРАВЛЕНО! Заменили display: block на display: none, чтобы скрыть нули до расчета */
+.lead-summary-block,
+#lead-sum-display,
+#lead-quantity-display {
+    display: none; /* Убрали !important block. Теперь строки по умолчанию скрыты */
+    font-size: 13px !important;
+    color: #94a3b8 !important; /* Приглушенный серебряный */
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    margin: 15px 0 !important;
+    text-align: center !important;
+}
+
+/* 3. ПОДСВЕТКА ЦИФР: Зажигаем белым только цифры объема (м² и шт.) */
+#lead-quantity-value,
+#lead-pcs-value {
+    color: #ffffff !important; /* Чистый белый для цифр */
+    font-weight: 800 !important;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2) !important;
+    margin-left: 5px !important;
+}
+
+/* 4. СУММА РАСЧЕТА: Возвращаем мёртвую фиксацию в одну строчку и сочный красный неон */
+#lead-final-price {
+    color: #e11d48 !important; /* Фирменный ярко-красный */
+    font-size: 22px !important;
+    font-weight: 900 !important;
+    text-shadow: 0 0 15px rgba(225, 29, 72, 0.6) !important;
+    display: inline !important; /* Запрещает знаку ₽ падать на новую строку */
+    white-space: nowrap !important; /* Удерживает рубли в один ряд */
+}
+/* ИСПРАВЛЕНИЕ БЕГУЩЕГО БЛИКА */
+.booking-submit::before {
+    content: "" !important;
+    position: absolute !important;
+    top: -50% !important;
+    left: -150% !important;
+    width: 60% !important;
+    height: 200% !important;
+    
+    background: linear-gradient(
+        90deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.4) 30%, 
+        rgba(255, 255, 255, 0.7) 50%, 
+        rgba(255, 255, 255, 0.4) 70%, 
+        transparent 100%) !important;
+        
+    transform: skewX(-35deg) !important;
+    animation: mirrorGlint 3.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite !important;
+    z-index: 5 !important;
+}
+
+/* Интерактивный отклик при наведении мыши */
+.booking-submit:hover {
+    transform: translateY(-3px) scale(1.02) !important;
+    filter: brightness(1.2) contrast(1.1) !important;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3) inset,
+                0 15px 35px rgba(166, 50, 40, 0.7) !important;
+}
+
+/* Анимации движения */
+@keyframes mirrorGlint {
+    0% { left: -150%; }
+    40% { left: 150%; }
+    100% { left: 150%; }
+}
+
+@keyframes liquidWater {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+/* КОНТАКТЫ И ФУТЕР */
+.contacts-section {
+    padding: 20px 8% 45px 8% !important;
+    background: #0b0f19 !important;
+    text-align: center !important;
+}
+
+.contacts-section h2 {
+    font-size: 28px !important;
+    font-weight: 900 !important;
+    color: #ffffff !important;
+    letter-spacing: -0.5px !important;
+    margin-top: 0 !important;
+    margin-bottom: 55px !important; /* Отступ до сетки контактов */
+}
+
+/* СЕТКА: Выстраивает 4 элемента ровными блоками по 2 в ряд */
+.premium-contacts-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    gap: 15px !important;
+    width: 100% !important;
+    max-width: 1400px !important;
+    margin: 0 auto 30px auto !important;
+}
+
+.contact-brick-item {
+    display: flex !important;
+    align-items: flex-start !important;   /* было: center — теперь все иконки стартуют с одной линии */
+    gap: 20px !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    flex: 1 1 0 !important;                /* НОВОЕ — все 4 карточки становятся равной ширины */
+    background: rgba(255, 255, 255, 0.01) !important;
+    padding: 14px 15px !important;         /* было 10px 15px — чуть больше воздуха сверху/снизу под выравнивание */
+    border-radius: 14px !important;
+}
+
+.contact-brick-item:hover {
+    transform: translateY(-2px) !important; /* При наведении плашка изящно пружинит вверх */
+}
+
+
+/* КРУГЛЫЕ КЛИНКЕРНЫЕ ПОДЛОЖКИ ПОД ИКОНКИ */
+.brick-icon-circle {
+    width: 52px !important;
+    height: 52px !important;
+    
+    /* Тот самый благородный красно-коричневый градиент флэш-обжига */
+    background: linear-gradient(135deg, #8b2626 0%, #5c2c26 100%) !important;
+    box-shadow: 0 6px 15px rgba(92, 44, 38, 0.25) !important;
+    
+    border-radius: 50% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    font-size: 22px !important;
+    flex-shrink: 0 !important;
+}
+
+/* Текстовый блок внутри контакта */
+.contact-meta-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-meta-text h4 {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #64748b !important; /* Мягкий серо-синий заголовок */
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    margin: 0 0 4px 0 !important;
+}
+
+.contact-meta-text span,
+.contact-link-val {
+    font-size: 12px !important; /* Сделали адрес, телефон и почту КРУПНЫМИ и читабельными */
+    font-weight: 600 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    line-height: 1.4 !important;
+    transition: color 0.3s ease !important;
+}
+
+/* Ссылки телефона и почты при наведении красиво подсвечиваются */
+.contact-link-val:hover {
+    color: #e11d48 !important; /* Загораются цветом кирпичного пламени */
+}
+/*СТИЛИЗАЦИЯ РЕЖИМА РАБОТЫ И ИНТЕРАКТИВНОЙ КАРТЫ */
+
+/* Стиль строчки режима работы внутри контактов */
+.work-time-badge {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #64748b !important; /* Утонченный серо-синий цвет текста */
+    margin: 6px 0 0 0 !important; /* Небольшой зазор сверху от адреса */
+    letter-spacing: 0.3px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+/* КОНТЕЙНЕР ДЛЯ КАРТЫ (Делаем его широкоформатным и пафосным) */
+.premium-map-container {
+    max-width: 800px !important; /* Ширина идеально совпадает с нашей сеткой контактов */
+    margin: 60px auto 0 auto !important; /* Отодвинули карту вниз от контактов на 60px */
+    
+    /* Эффект глянцевого ледяного бокса вокруг карты */
+    background: rgba(30, 41, 59, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 24px !important; /* Красивые мягкие круглые углы */
+    padding: 10px !important; /* Внутренний отступ создает эффект стеклянной рамки */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4) !important;
+    overflow: hidden !important;
+    
+    transition: all 0.4s ease !important;
+}
+
+/* Настройки самого фрейма карты */
+.premium-map-container iframe {
+    width: 100% !important; /* НАМЕРТВО растягиваем по горизонтали */
+    height: 280px !important; /* Пафосная комфортная высота */
+    display: block !important;
+    border: none !important;
+    border-radius: 16px !important; /* Скругляем углы самой карте */
+    
+    /* Сохраняем наш крутой ночной фильтр, который мы настраивали */
+    filter: grayscale(0.6) brightness(0.7) contrast(1.1) !important;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+
+/* Интерактивный эффект: когда клиент наводит мышку на карту, */
+/* она плавно возвращает свои сочные цвета, чтобы удобно было искать улицы! */
+.premium-map-container:hover iframe {
+    filter: grayscale(0) brightness(1) contrast(1) !important;
+}
+
+.premium-map-container:hover {
+    border-color: rgba(225, 29, 72, 0.2) !important; /* Клинкерная грань рамки слегка подсвечивается */
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5) !important;
+}
+
+/*FOOTER)*/
+.main-footer {
+    width: 100% !important;
+    background: rgba(20, 24, 33, 0.85) !important; /* Наш премиальный графитовый цвет */
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important; /* Тонкая четкая линия раздела */
+    padding: 25px 0 !important;
+    margin-top: auto !important; /* Железно поджимает подвал к низу страницы */
+    font-family: sans-serif !important;
+}
+
+.footer-row {
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    padding: 0 40px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 20px !important;
+    box-sizing: border-box !important;
+}
+
+.footer-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 25px !important;
+}
+
+.footer-left .logo-container {
+    text-decoration: none !important;
+    transform: scale(0.85) !important;
+    transform-origin: left center !important;
+}
+
+.footer-copyright {
+    font-size: 12px !important;
+    color: #475569 !important;
+    white-space: nowrap !important;
+}
+
+.footer-center {
+    display: flex !important;
+    gap: 30px !important;
+    font-size: 13px !important;
+    color: #94a3b8 !important;
+}
+
+.footer-center span, .footer-right span {
+    color: #e11d48 !important; /* Красные неоновые маркеры адреса и связи */
+    margin-right: 4px !important;
+}
+
+.footer-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 25px !important;
+    font-size: 13px !important;
+}
+
+.footer-right a {
+    color: #94a3b8 !important;
+    text-decoration: none !important;
+    transition: color 0.2s !important;
+}
+
+.footer-right a:hover {
+    color: #ffffff !important;
+}
+
+.footer-socials {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.footer-phone {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    font-size: 14px !important;
+}
+/* ЦЕНТРИРОВАНИЕ ФУТЕРА */
+#index-page .footer-row,
+body:not([class*="-page"]) .footer-row {
+    justify-content: center !important; /* Ставит логотип и текст строго по центру */
+    gap: 40px !important;               /* Делает красивый отступ между ними */
+}
+
+
+/*ФИНАЛЬНЫЙ ОДНОСТРОЧНЫЙ МОБИЛЬНЫЙ МАКЕТ ШАПКИ*/
+@media (max-width: 768px) {
+    
+    /* ВОЗВРАЩАЕМ УЗКУЮ ШАПКУ В ОДИН РЯД */
+    .glass-header {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        height: 56px !important;
+        padding: 0 4% !important;
+        
+        display: flex !important;
+        flex-direction: row !important; /* СТРОГО в один горизонтальный ряд */
+        justify-content: space-between !important; /* Логотип строго слева, кнопка строго справа */
+        align-items: center !important;
+        gap: 10px !important;
+        background: rgba(11, 15, 25, 0.75) !important;
+        backdrop-filter: blur(25px) !important;
+    }
+
+        /* Сближаем иконку и название */
+    .logo-container {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 8px !important; /* Прижали текст вплотную к иконке */
+        width: auto !important; /* Убираем растяжение */
+    }
+
+    /* Маленькая аккуратная иконка здания */
+    .header-logo-img {
+        height: 34px !important; 
+        width: auto !important;
+    }
+
+    /* Текст "ЦЕНТР КИРПИЧА" на телефонах */
+    .logo {
+        font-size: 15px !important; /* Идеальный размер, чтобы не толкать кнопку */
+        font-weight: 800 !important;
+        letter-spacing: 0.5px !important;
+        white-space: nowrap !important;
+    }
+    
+    .logo-city {
+        font-size: 8px !important;
+        letter-spacing: 1.5px !important;
+        margin-top: 1px !important;
+    }
+
+    /* СКРЫВАЕМ ДЛИННЫЙ ТЕКСТ НА КНОПКЕ ДЛЯ МОБИЛЬНЫХ */
+    .cta-btn .desktop-text {
+        display: none !important;
+    }
+
+    /* МАГИЯ МАРКЕТИНГА: превращаем кнопку в компактную пафосную плашку "РАСЧЕТ" */
+    .cta-btn::before {
+        content: "РАСЧЕТ" !important; /* Новое короткое слово, которое влезет везде */
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        letter-spacing: 1px !important;
+        color: #ffffff !important;
+    }
+
+    /* ИЗЯЩНАЯ КОМПАКТНАЯ КНОПКА СПРАВА */
+    .cta-btn {
+        display: inline-flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        
+        width: auto !important; /* Больше не растягивается */
+        height: 36px !important; /* Тонкая пафосная кнопка */
+        padding: 0 16px !important; /* Аккуратные боковые отступы */
+        margin: 0 !important;
+        flex-shrink: 0 !important; /* Защита от сдавливания */
+        border-radius: 6px !important;
+    }
+
+    /* КОРРЕКЦИЯ ПЕРВОГО ЭКРАНА ПОД ТОНКУЮ ШАПКУ */
+    .hero-overlay-content {
+        flex-direction: column !important;
+        text-align: center !important;
+        margin-top: 100px !important; /* Вернули аккуратный зазор */
+        gap: 25px !important;
+    }
+    .hero-text-side { flex: 0 0 100% !important; max-width: 100% !important; text-align: center !important; }
+    .hero-overlay-content h1 { font-size: 26px !important; line-height: 1.2 !important; }
+    .hero-description { font-size: 13px !important; text-align: center !important; margin-bottom: 25px !important; }
+    .hero-buttons { flex-direction: column !important; gap: 10px !important; width: 100% !important; }
+    .btn-gradient, .btn-outline { width: 100% !important; box-sizing: border-box !important; height: 48px !important; padding: 0 !important; }
+    .hero-image-side { flex: 0 0 100% !important; max-width: 100% !important; margin-top: 5px !important; }
+    .premium-house-img { max-width: 90% !important; width: 90% !important; height: auto !important; }
+
+    /* КОНТАКТЫ В ОДИН СТОЛБИК */
+    .premium-contacts-grid { flex-direction: column !important; flex-wrap: nowrap !important; align-items: stretch !important; gap: 14px !important; padding: 0 !important; width: 100% !important; }
+    .contact-brick-item { flex: 0 0 auto !important; width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; padding: 16px 20px !important; background: rgba(30, 41, 59, 0.2) !important; border: 1px solid rgba(255, 255, 255, 0.04) !important; border-radius: 14px !important; display: flex !important; flex-direction: row !important; align-items: center !important; gap: 15px !important; }
+    .brick-icon-circle { width: 44px !important; height: 44px !important; font-size: 18px !important; flex-shrink: 0 !important; }
+    .contact-meta-text { min-width: 0 !important; text-align: left !important; }
+    .contact-meta-text h4 { font-size: 13px !important; letter-spacing: 0.6px !important; margin-bottom: 2px !important; }
+    .contact-meta-text span, .contact-link-val { font-size: 14px !important; line-height: 1.4 !important; white-space: normal !important; }
+
+    /* 1. НАМЕРТВО переключаем сетку преимуществ в один ровный столбик */
+    .brick-bento-grid {
+        display: flex !important;
+        flex-direction: column !important; /* Все карточки встают друг под друга */
+        gap: 16px !important; /* Удобный и аккуратный мобильный зазор */
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 10px !important; /* Легкие отступы по краям экрана телефона */
+    }
+
+    /* 2. ДЕЛАЕМ ВСЕ КАРТОЧКИ ОДИНАКОВО ШИРОКИМИ ПЛАШКАМИ */
+    .bento-card, 
+    .bento-card.bento-wide {
+        grid-column: span 1 !important; /* Сбрасываем старую сетку ПК версии */
+        width: 100% !important;
+        box-sizing: border-box !important;
+        
+        /* Выстраиваем элементы внутри карточки горизонтально: иконка слева, текст справа */
+        display: flex !important;
+        flex-direction: row !important; 
+        align-items: center !important; /* Выравнивание строго по центру по вертикали */
+        gap: 16px !important; /* Зазор между круглой иконкой и текстом */
+        
+        padding: 20px 18px !important; /* Оптимальные мобильные отступы внутри */
+        border-radius: 16px !important;
+    }
+
+    /* 3. ЗАЩИЩАЕМ КРУГЛЫЕ ИКОНКИ ОТ СДАВЛИВАНИЯ */
+    .bento-icon-circle {
+        width: 44px !important; /* Компактный размер для смартфона */
+        height: 44px !important;
+        font-size: 20px !important;
+        flex-shrink: 0 !important; /* КРИТИЧЕСКИ ВАЖНО: кружок больше никогда не сожмется и не станет овалом */
+    }
+
+    /* 4. РАСПРЯМЛЯЕМ ТЕКСТ */
+    .bento-info {
+        display: flex !important;
+        flex-direction: column !important;
+        text-align: left !important; /* Читабельный левый край для мобильных */
+    }
+
+    .bento-info h3 {
+        font-size: 17px !important; /* Четкий и аккуратный мобильный заголовок */
+        margin-top: 0 !important;
+        margin-bottom: 4px !important;
+    }
+
+    .bento-info p {
+        font-size: 13px !important; /* Компактный мобильный текст */
+        line-height: 1.5 !important; /* Плотный удобный интервал */
+        color: #cbd5e1 !important;
+    }
+ .showcase-grid {
+        grid-template-columns: 1fr !important; /* Больше никаких 4-х сжатых колонок на телефонах! */
+        gap: 20px !important; /* Удобный мобильный зазор между карточками */
+        padding: 0 10px !important; /* Легкие отступы от краев экрана смартфона */
+        width: 100% !important;
+    }
+
+    /* 2. Делаем саму карточку товара свободной */
+    .showcase-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        border-radius: 20px !important;
+    }
+
+    /* Корректируем высоту темной заглушки под картинку, чтобы она не была гигантской */
+    .showcase-img-box {
+        height: 180px !important;
+    }
+
+    /* 3. Распрямляем текстовый блок внутри кирпича */
+    .showcase-info {
+        padding: 25px 20px !important; /* Удобные внутренние отступы для пальцев */
+        text-align: left !important; /* Читабельный левый край */
+    }
+
+    .showcase-meta {
+        font-size: 11px !important;
+        letter-spacing: 0.5px !important;
+        margin-bottom: 6px !important;
+    }
+
+    /* Названия брендов (Recke, Старый Оскол) больше не будут обрезаться */
+    .showcase-info h3 {
+        font-size: 20px !important; /* Крупный пафосный размер названия */
+        margin-top: 0 !important;
+        margin-bottom: 10px !important;
+        line-height: 1.3 !important;
+    }
+
+    /* Описание характеристик кирпича */
+    .showcase-info p {
+        font-size: 14px !important; /* Отличный мобильный размер текста */
+        line-height: 1.6 !important;
+        color: #94a3b8 !important;
+    }
+
+        /* ======================================================
+       ОТЗЫВ НА СМАРТФОНАХ (СТРОГО В СТОЛБИК)
+    ====================================================== */
+
+    /* 1. Намертво переключаем сетку отзывов в 1 колонку */
+    .reviews-bento-grid {
+        grid-template-columns: 1fr !important; /* Больше никаких 2-х или 3-х сжатых колонок на телефонах! */
+        gap: 16px !important; /* Удобный мобильный зазор между карточками отзывов */
+        padding: 0 10px !important; /* Легкие отступы от краев экрана смартфона */
+        width: 100% !important;
+    }
+
+    /* 2. Делаем плашку отзыва свободной и широкой */
+    .review-brick-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 30px 20px !important; /* Отличные мобильные отступы внутри карточки */
+        border-radius: 20px !important;
+        min-height: auto !important; /* Сбрасываем жесткую высоту ПК версии */
+        
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+    }
+
+    /* Золотые звезды */
+    .stars-gold {
+        font-size: 14px !important;
+        margin-bottom: 12px !important;
+    }
+
+    /* Распрямляем текст самого отзыва */
+    .review-brick-text {
+        font-size: 14px !important; /* Читабельный мобильный размер */
+        line-height: 1.6 !important;
+        margin-bottom: 20px !important;
+    }
+
+    /* Блок автора внизу */
+    .reviewer-brick-info {
+        display: flex !important;
+        flex-direction: row !important; /* Кружок и имя строго в один горизонтальный ряд */
+        align-items: center !important;
+        gap: 14px !important;
+        padding-top: 14px !important;
+    }
+
+    /* Защищаем круглые клинкерные аватарки от сдавливания */
+    .avatar-circle {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 18px !important;
+        flex-shrink: 0 !important; /* Намертво запрещаем кружку сжиматься и превращаться в овал */
+    }
+
+    /* Имя автора и компания */
+    .reviewer-brick-meta {
+        text-align: left !important; /* Выравнивание строго по левому краю */
+    }
+
+    .reviewer-brick-meta h4 {
+        font-size: 15px !important; /* Имена (Руслан, Игорь Валентинович) теперь полностью влезут */
+        font-weight: 700 !important;
+        margin: 0 !important;
+        line-height: 1.2 !important;
+    }
+
+    .reviewer-brick-meta span {
+        font-size: 12px !important;
+        margin-top: 2px !important;
+        display: block !important;
+    }
+    /* Делаем свечение сзади дома мягким и кирпично-красным */
+    .hero-image-side::before {
+        width: 320px !important; /* Оптимальный мобильный размер */
+        height: 250px !important;
+        
+        /* ПОЛНОСТЬЮ убрали белый центр: теперь это мягкий, дорогой, 
+           рассеянный терракотово-красный градиент печи обжига */
+        background: radial-gradient(circle, 
+            rgba(185, 28, 28, 0.45) 0%,     /* Насыщенный кирпично-красный в центре */
+            rgba(127, 29, 29, 0.15) 50%,    /* Теплый бордовый ореол */
+            transparent 80%) !important;
+            
+        filter: blur(40px) !important; /* Сильное размытие для идеальной мягкости */
+    }
+
+    /* Корректируем контурную тень самого особняка на телефонах */
+    .premium-house-img {
+        filter: drop-shadow(0 0 12px rgba(185, 28, 28, 0.35)) 
+                drop-shadow(0 20px 40px rgba(0, 0, 0, 0.8)) !important;
+    }
+}
+/*СТИЛИ ВСПЛЫВАЮЩЕГО МОДАНЕЛЬНОГО КАЛЬКУЛЯТОРА*/
+
+/* Фоновая подложка на весь экран (затемнение и размытие) */
+.calculator-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(11, 15, 25, 0.7) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    z-index: 999999 !important; /* Поверх абсолютно всего на сайте */
+    
+    /* Изначально скрываем окно */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease !important;
+}
+
+/* Класс, который будет добавляться через JS для плавного появления */
+.calculator-modal.active {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* Главный бокс калькулятора (Ice Glass) */
+.calc-box-content {
+    background: rgba(15, 23, 42, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 24px !important;
+    width: 100% !important;
+    max-width: 460px !important;
+    padding: 40px 35px !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8) !important;
+    transform: scale(0.9);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.calculator-modal.active .calc-box-content {
+    transform: scale(1) !important;
+}
+
+/* Кнопка закрытия крестик */
+.close-calc-btn {
+    position: absolute !important;
+    top: 20px !important;
+    right: 20px !important;
+    background: transparent !important;
+    border: none !important;
+    color: #64748b !important;
+    font-size: 28px !important;
+    cursor: pointer !important;
+    transition: color 0.2s ease !important;
+}
+.close-calc-btn:hover { color: #ffffff !important; }
+
+.calc-box-content h3 {
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    margin: 0 0 8px 0 !important;
+}
+.calc-subtitle {
+    font-size: 14px !important;
+    color: #64748b !important;
+    margin: 0 0 30px 0 !important;
+    line-height: 1.4 !important;
+}
+
+.calc-field {
+    margin-bottom: 20px !important;
+    text-align: left !important;
+}
+.calc-field label {
+    display: block !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #94a3b8 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    margin-bottom: 8px !important;
+}
+.calc-field input, .calc-field select {
+     width: 100% !important;
+    height: 52px !important;
+    box-sizing: border-box !important;
+    padding: 0 15px !important;
+    background: #1e293b !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 12px !important;
+    color: #ffffff !important;
+    outline: none !important;
+    font-size: 15px !important;
+    
+    /* 🔥 ИСПРАВЛЕНО: Отключаем уродливую серую системную стрелку браузера */
+    -webkit-appearance: none !important; /* Для Chrome, Safari, Edge */
+    -moz-appearance: none !important;    /* Для Firefox */
+    appearance: none !important;         /* Стандарт для всех современных браузеров */
+}
+.calc-field input:focus, .calc-field select:focus {
+    border-color: #e11d48 !important;
+}
+
+/* БЛОК ИТОГОВОЙ СУММЫ */
+.calc-total-block {
+    background: rgba(11, 15, 25, 0.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.04) !important;
+    border-radius: 16px !important;
+    padding: 20px !important;
+    margin: 25px 0 !important;
+    text-align: center !important;
+}
+.calc-total-block span {
+    font-size: 13px !important;
+    color: #64748b !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+.total-sum-val {
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    color: #e11d48 !important; /* Сумма горит ярким клинкерным огнем */
+    margin-top: 5px !important;
+    text-shadow: 0 0 20px rgba(225, 29, 72, 0.2) !important;
+}
+
+/* КНОПКА ОТПРАВКИ В КАЛЬКУЛЯТОРЕ */
+.calc-send-btn {
+    width: 100% !important;
+    height: 54px !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #8b2626 0%, #5c2c26 100%) !important;
+    box-shadow: 0 4px 15px rgba(92, 44, 38, 0.3) !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+.calc-send-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(92, 44, 38, 0.5) !important;
+}
+
+
+/* ======================================================
+  ПРЕМИУМ-АНИМАЦИИ, СВЕЧЕНИЯ И ПАРАЛЛАКС
+====================================================== */
+
+/* 1. ПЛАВНОЕ ПОЯВЛЕНИЕ ЭЛЕМЕНТОВ ПРИ ЗАГРУЗКЕ САЙТА */
+.hero-text-side {
+    opacity: 0;
+    animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+/* Особняк проявляется чуть позже с пафосной задержкой */
+.hero-image-side {
+    opacity: 0;
+    animation: fadeInUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards !important;
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px); /* Элементы мягко поднимаются снизу вверх */
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 2. КРАСИВОЕ ЖИВОЕ СВЕЧЕНИЕ ВОКРУГ ГЛАВНЫХ КНОПОК */
+.btn-gradient, .btn-view-all, .booking-submit {
+    position: relative;
+    z-index: 1;
+}
+
+/* Создаем скрытый неоновый ободок вокруг кнопок */
+.btn-gradient::after, .btn-view-all::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: -2px !important;
+    border-radius: 8px !important;
+    background: linear-gradient(135deg, #e11d48, #8b2626, #5c2c26) !important;
+    z-index: -1 !important;
+    opacity: 0;
+    filter: blur(8px) !important; /* Мягкое неоновое размытие */
+    transition: opacity 0.4s ease !important;
+}
+
+/* При наведении мышки кнопка плавно зажигается изнутри */
+.btn-gradient:hover::after, .btn-view-all:hover::after {
+    opacity: 1 !important;
+}
+
+/* 3. МИКРОАНИМАЦИИ КАРТОЧЕК БРЕНДОВ АССОРТИМЕНТА */
+.showcase-card {
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), 
+                border-color 0.4s ease, 
+                box-shadow 0.5s ease !important;
+}
+
+/* При наведении карточка дорого приподнимается, а тень имитирует 3D объем */
+.showcase-card:hover {
+    transform: translateY(-8px) scale(1.02) !important; /* Легкое увеличение */
+    border-color: rgba(225, 29, 72, 0.3) !important; /* Грани клинкера вспыхивают */
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 
+                0 0 20px rgba(185, 28, 28, 0.15) !important; /* Мягкий кирпичный отсвет под ней */
+}
+
+/* Плавный зум картинки внутри кирпичной карточки при наведении */
+.showcase-card:hover .brick-fallback-icon {
+    transform: scale(1.15);
+    opacity: 0.5;
+    transition: all 0.4s ease !important;
+}
+.brick-fallback-icon { transition: all 0.4s ease !important; }
+
+/* 4. УПРАВЛЕНИЕ НЕБОЛЬШИМ ПАРАЛЛАКСОМ ФОНА В CSS */
+.hero-cinema {
+    /* Добавляем плавность смещения фоновой сетки швов */
+    transition: background-position 0.1s ease-out !important;
+}
+
+
+/* ======================================================
+   СТИЛИЗАЦИЯ ДИНАМИЧЕСКОЙ СТРАНИЦЫ ТОВАРА (PRODUCT PAGE)
+====================================================== */
+.product-page-wrapper {
+    padding: 140px 8% 80px 8% !important;
+    background: #0b0f19 !important;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* Наш премиум ледяной контейнер на 2 колонки */
+.product-container-ice {
+    display: flex !important;
+    flex-direction: row !important;
+    width: 100% !important;
+    max-width: 1100px !important;
+    background: rgba(15, 23, 42, 0.45) !important;
+    backdrop-filter: blur(30px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 24px !important;
+    padding: 45px !important;
+    gap: 50px !important;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5) !important;
+    position: relative;
+}
+.product-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+    z-index: 10;
+}
+
+.product-close-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+#prodStock.in-stock {
+    color: #4ade80;
+}
+#prodStock.out-of-stock {
+    color: #f59e0b;
+}
+/* Левое фото кирпича */
+.product-visual-side {
+    flex: 0 0 45% !important;
+    max-width: 45% !important;
+}
+.product-main-photo-box {
+    width: 100% !important;
+    height: 350px !important;
+    background: #060910 !important;
+    border-radius: 16px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    position: relative !important;
+    border: 1px solid rgba(255, 255, 255, 0.03) !important;
+}
+.product-fallback-big-icon { font-size: 80px !important; opacity: 0.2; }
+
+/* Правая текстовая колонка */
+.product-details-side {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+    text-align: left !important;
+    display: flex;
+    flex-direction: column;
+}
+.product-page-meta { font-size: 12px !important; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+.product-details-side h1 { font-size: 32px !important; font-weight: 800; color: #ffffff; margin: 8px 0 15px 0 !important; }
+.product-page-desc { font-size: 15px !important; line-height: 1.6; color: #94a3b8; margin: 0 0 30px 0 !important; }
+
+/* ГЛЯНЦЕВАЯ ТАБЛИЦА ХАРАКТЕРИСТИК */
+.product-specs-table {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    margin-bottom: 35px !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.04) !important;
+}
+.table-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    padding: 14px 20px !important;
+    font-size: 14px !important;
+    background: rgba(30, 41, 59, 0.2) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+}
+.table-row:last-child { border-bottom: none !important; }
+.table-row:nth-child(even) { background: rgba(15, 23, 42, 0.3) !important; } /* Чередование строк */
+.table-row span { color: #94a3b8 !important; }
+.table-row strong { color: #ffffff !important; font-weight: 600 !important; }
+
+/* КНОПКА ЗАКАЗА */
+.product-order-submit {
+    width: 100% !important;
+    height: 54px !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: white !important;
+    cursor: pointer !important;
+    background: linear-gradient(135deg, #8b2626 0%, #5c2c26 100%) !important;
+    box-shadow: 0 5px 15px rgba(92, 44, 38, 0.3) !important;
+    transition: all 0.3s ease !important;
+    display: flex !important;
+    justify-content: center !important; /* Центр по горизонтали */
+    align-items: center !important;     /* Центр по вертикали */
+    text-decoration: none !important;   /* Железно убирает синее подчёркивание ссылки */
+}
+.product-order-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(92, 44, 38, 0.5) !important; }
+
+/* АДАПТИВНОСТЬ ДЛЯ МОБИЛОК */
+@media (max-width: 768px) {
+    .product-container-ice { flex-direction: column !important; padding: 25px 20px !important; gap: 30px !important; }
+    .product-visual-side, .product-details-side { flex: 0 0 100% !important; max-width: 100% !important; }
+    .product-main-photo-box { height: 220px !important; }
+    .product-details-side h1 { font-size: 24px !important; }
+}
+/* ======================================================
+   ИСПРАВЛЕНИЕ КОНТРАСТА ССЫЛОК И СТИЛИЗАЦИЯ ФОТО ТОВАРОВ
+====================================================== */
+
+/* Намертво убираем стандартный синий цвет ссылок для всего каталога */
+.showcase-grid a.showcase-card {
+    text-decoration: none !important;
+    color: inherit !important; /* Наследует правильный белый и серый цвет */
+}
+
+/* Фиксируем цвета внутри выплывающей шторки характеристик */
+.showcase-detailed-specs .spec-row span {
+    color: #94a3b8 !important; /* Мягкий, благородный читабельный серо-голубой тон */
+    font-size: 13px !important;
+}
+
+.showcase-detailed-specs .spec-row strong {
+    color: #ffffff !important; /* Ослепительно белый контрастный цвет для цифр и размеров! */
+    font-weight: 700 !important;
+    font-size: 13px !important;
+}
+
+/* СТИЛИ ДЛЯ РЕАЛЬНЫХ ФОТОГРАФИЙ КИРПИЧА В КАТАЛОГЕ */
+.catalog-brick-photo {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; /* Фотография идеально заполнит бокс без искажений */
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2 !important;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Эффект при наведении: фото кирпича пафосно и дорого увеличивается внутри рамки */
+.showcase-card:hover .catalog-brick-photo {
+    transform: scale(1.08) !important;
+}
+
+/* ======================================================
+   СУПЕР-ПРЕМИУМ РЕСТАЙЛИНГ ПОИСКА И ТЕГОВ КАТАЛОГА
+====================================================== */
+
+/* КОНТЕЙНЕР ПОИСКА: Центрируем и задаем пафосную ширину */
+.catalog-search-wrapper {
+    position: relative !important;
+    max-width: 650px !important;
+    margin: 0 auto 35px auto !important;
+    box-sizing: border-box !important;
+    padding: 0 15px !important;
+}
+
+/* ГЛЯНЦЕВОЕ УГОЛЬНОЕ ПОЛЕ ВВОДА */
+#catalogSearchInput {
+    width: 100% !important;
+    height: 54px !important;
+    background: rgba(15, 23, 42, 0.6) !important; /* Эффект тонированного льда */
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 30px !important; /* Идеально круглая капсула */
+    padding: 0 50px 0 25px !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    outline: none !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Фокус: при клике инпут плавно наливается глубиной и загорается кирпичный контур */
+#catalogSearchInput:focus {
+    background: rgba(11, 15, 25, 0.95) !important;
+    border-color: #b91c1c !important;
+    box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.15), 
+                0 15px 35px rgba(0, 0, 0, 0.5) !important;
+}
+
+#catalogSearchInput::placeholder {
+    color: #64748b !important; /* Приятный мягкий серо-синий подсказчик */
+}
+
+/* КРЕСТИК ОЧИСТКИ СТРОГО ВНУТРИ ПОЛЯ */
+.search-clear-icon {
+    position: absolute !important;
+    right: 35px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    color: #64748b !important;
+    font-size: 24px !important;
+    cursor: pointer !important;
+    z-index: 10 !important;
+    line-height: 1 !important;
+    transition: color 0.2s ease !important;
+}
+.search-clear-icon:hover { 
+    color: #ffffff !important; 
+}
+
+/* ПАНЕЛЬ КНОПОК-ФИЛЬТРОВ */
+.catalog-filters-panel {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 10px 12px !important; /* Ужали расстояние между капсулами */
+    max-width: 1300px !important; /* Эта ширина принудительно сложит 11 кнопок в 2 ряда */
+    margin: 20px auto 0 auto !important; 
+    padding: 0 20px !important;
+}
+/* Свойства для самих кнопок-капсул */
+.catalog-filters-panel .filter-tag-btn {
+    padding: 8px 16px !important; /* Сделали кнопки компактнее */
+    font-size: 13px !important;
+    margin: 0 !important; /* Убрали старые маргины, которые расталкивали строки */
+    white-space: nowrap !important; /* Запретили тексту внутри кнопок переноситься */
+}
+
+/* СТИЛЬНАЯ МАТОВАЯ КНОПКА-КАПСУЛА (СБРОС СИСТЕМНЫХ СТИЛЕЙ БРАУЗЕРА) */
+.filter-tag-btn {
+    background: rgba(30, 41, 59, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 30px !important;
+    padding: 11px 26px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    color: rgba(255, 255, 255, 0.65) !important;
+    cursor: pointer !important;
+    outline: none !important;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Ховер: плашка мягко подсвечивается */
+.filter-tag-btn:hover {
+    color: #ffffff !important;
+    background: rgba(30, 41, 59, 0.6) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* АКТИВНЫЙ ТЕГ: Горит благородным градиентом флэш-обжига печи */
+.filter-tag-btn.active {
+    background: linear-gradient(135deg, #8b2626 0%, #5c2c26 100%) !important;
+    border-color: rgba(225, 29, 72, 0.3) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(92, 44, 38, 0.4) !important;
+}
+
+/* СТРАХОВКА АДАПТИВНОСТИ ДЛЯ ТЕЛЕФОНОВ */
+@media (max-width: 768px) {
+    .catalog-search-wrapper { padding: 0 10px !important; }
+    #catalogSearchInput { height: 48px !important; font-size: 13px !important; }
+    .catalog-filters-panel { gap: 8px !important; margin-bottom: 35px !important; }
+    .filter-tag-btn { padding: 8px 18px !important; font-size: 11px !important; }
+    .search-clear-icon { right: 25px !important; }
+}
+
+/* ======================================================
+   КРИТИЧЕСКИЙ КЛАСС СКРЫТИЯ ДЛЯ ФИЛЬТРА И ПОИСКА
+====================================================== */
+.hidden-brick {
+    display: none !important; /* Намертво вырезает карточку из сетки при фильтрации */
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* ======================================================
+   ПРЕМИУМ ОФОРМЛЕНИЕ ЦЕННИКА В КАРТОЧКАХ ТОВАРОВ
+====================================================== */
+.catalog-brick-price-tag {
+    font-size: 22px !important; /* Крупная заметная цена */
+    font-weight: 800 !important;
+    color: #ffffff !important; /* Чистый белый цвет, как на макете */
+    margin: 12px 0 !important;
+    letter-spacing: -0.5px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.15) !important;
+}
+
+/* ======================================================
+   СТИЛИЗАЦИЯ ФОТОГРАФИИ ВНУТРИ КАРТОЧКИ ТОВАРА
+====================================================== */
+.product-page-real-photo {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; /* Фотография идеально заполнит рамку без растягивания */
+    border-radius: 16px !important; /* Скругляем углы картинке */
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2 !important;
+    filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.5)) !important;
+}
+/* ======================================================
+   ИНТЕРАКТИВНОЕ ОПИСАНИЕ КАТЕГОРИИ (КЛИНКЕРНЫЙ СТИЛЬ)
+====================================================== */
+.category-premium-description {
+    max-width: 1000px !important;
+    margin: 0 auto 40px auto !important;
+    background: rgba(30, 41, 59, 0.2) !important; /* Легкий матовый лед */
+    border: 1px solid rgba(255, 255, 255, 0.04) !important;
+    border-radius: 20px !important;
+    padding: 35px !important;
+    text-align: left !important;
+    box-sizing: border-box !important;
+    
+    /* Изначально скрыто, JS включит его плавным проявлением */
+    display: none;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.5s ease, transform 0.5s ease !important;
+}
+
+/* Класс анимации активации */
+.category-premium-description.active-desc {
+    display: block !important;
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+.category-premium-description h2 {
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    text-transform: uppercase;
+    margin: 0 0 6px 0 !important;
+    letter-spacing: 0.5px;
+}
+
+.category-promo-subtitle {
+    font-size: 13px !important;
+    font-weight: 600;
+    color: #64748b !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 25px !important;
+}
+
+/* СЕТКА ХАРАКТЕРИСТИК С ИКОНКАМИ */
+.category-specs-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important; /* В два ряда для ПК */
+    gap: 16px 40px !important;
+}
+
+.category-spec-bullet {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    color: #cbd5e1 !important;
+}
+
+/* Стильная клинкерная точка-иконка из вашего макета */
+.category-spec-bullet::before {
+    content: "•" !important;
+    color: #e11d48 !important; /* Наша фирменная горящая точка */
+    font-size: 22px !important;
+    line-height: 1 !important;
+    flex-shrink: 0;
+}
+
+/* Мобильная адаптация: на смартфонах список встает в одну колонку */
+@media (max-width: 768px) {
+    .category-premium-description { padding: 25px 20px !important; margin-bottom: 25px !important; }
+    .category-specs-list { grid-template-columns: 1fr !important; gap: 14px !important; }
+    .category-premium-description h2 { font-size: 20px !important; }
+}
+/* ======================================================
+   БАННЕР БЕСПЛАТНОГО ХРАНЕНИЯ В КАТАЛОГЕ
+====================================================== */
+.premium-storage-banner {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 1400px !important;
+    margin: 15px auto 25px auto !important; /* Аккуратные отступы сверху и снизу */
+    padding: 20px 40px !important;
+    background: rgba(15, 23, 42, 0.4) !important; /* Полупрозрачный угольный лед */
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Скрытое неоновое свечение сзади баннера */
+.storage-banner-glow {
+    position: absolute !important;
+    top: 50% !important;
+    left: -10% !important;
+    transform: translateY(-50%) !important;
+    width: 300px !important;
+    height: 150px !important;
+    background: radial-gradient(circle, rgba(225, 29, 72, 0.15) 0%, transparent 70%) !important;
+    filter: blur(30px) !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+
+/* Внутренняя сетка контента */
+.storage-banner-content {
+    position: relative !important;
+    z-index: 5 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important; /* ИСПРАВЛЕНО: Сдвигаем иконку и текст к центру */
+    gap: 20px !important;
+}
+/* Текстовый блок внутри баннера */
+.storage-banner-text {
+    text-align: center !important; /* ИСПРАВЛЕНО: Сам текст теперь встанет строго по центру */
+}
+
+/* Иконка снежинки (символ зимнего/складского хранения) */
+.storage-banner-icon {
+    width: 48px !important;
+    height: 48px !important;
+    background: linear-gradient(135deg, #e11d48 0%, #991b1b 100%) !important; /* Фирменный градиент */
+    border-radius: 12px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    font-size: 22px !important;
+    color: #ffffff !important;
+    flex-shrink: 0 !important;
+    box-shadow: 0 4px 15px rgba(225, 29, 72, 0.3) !important;
+}
+
+.storage-banner-text {
+    text-align: center !important;
+}
+
+/* Главный заголовок баннера строго из вашего ТЗ */
+.storage-banner-text h3 {
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    letter-spacing: 1px !important;
+    margin: 0 0 4px 0 !important;
+    text-transform: uppercase !important;
+}
+
+/* Подзаголовок, раскрывающий выгоду */
+.storage-banner-text p {
+    font-size: 13px !important;
+    color: #94a3b8 !important; /* Мягкий стальной цвет текста */
+    margin: 0 !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+}
+
+/* Адаптивность для мобильных телефонов */
+@media (max-width: 768px) {
+    .premium-storage-banner {
+        padding: 20px !important;
+        margin: 20px auto 15px auto !important;
+        width: 92% !important;
+    }
+    .storage-banner-content {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 14px !important;
+    }
+    .storage-banner-text h3 {
+        font-size: 15px !important;
+    }
+    .storage-banner-text p {
+        font-size: 12px !important;
+    }
+}
+
+/* ==========================================================================
+   💎 УЛЬТРА-МОДНАЯ 3D-КАРУСЕЛЬ 
+========================================================================== */
+.simple-projects-section {
+    padding: 30px 0 !important;
+    background: #090d16;
+}
+
+.simple-projects-container {
+    max-width: 1200px !important;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.simple-projects-header {
+    text-align: center !important;
+    margin-bottom: 30px !important;
+}
+
+.simple-projects-header h2 {
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+    margin-bottom: 8px;
+}
+
+.simple-projects-header p {
+    font-size: 13px !important;
+    color: #94a3b8 !important;
+}
+
+/* ЛЕНТА ПРОКРУТКИ: ПЛОТНЫЙ РЯД БЕЗ КИЛОМЕТРОВЫХ ДЫР */
+.simple-projects-scroll-wrapper {
+    display: flex !important;
+    gap: 15px !important; /* Ровный, аккуратный зазор между фотографиями */
+    padding: 30px 10px !important; /* Отступы, чтобы при увеличении фотки не обрезались */
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    align-items: center !important;
+}
+
+/* Тонкий красный скроллбар */
+.simple-projects-scroll-wrapper::-webkit-scrollbar {
+    height: 4px;
+}
+.simple-projects-scroll-wrapper::-webkit-scrollbar-thumb {
+    background: #e11d48;
+    border-radius: 10px;
+}
+
+/* КАРТОЧКА В СПОКОЙНОМ СОСТОЯНИИ */
+.simple-projects-card {
+    flex: 0 0 400px !important; /* Удобная стандартная ширина фото */
+    height: 260px !important; /* Стандартная высота */
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    scroll-snap-align: center;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important; /* Мягкая скорость анимации */
+}
+
+/* 🔥 ЭФФЕКТ ОБЪЕМА: Когда клиент наводит курсор (или зажимает пальцем на телефоне), 
+   карточка мгновенно вырастает, становится БОЛЬШОЙ, яркой и выкатывается вперед! */
+.simple-projects-card:hover {
+    flex: 0 0 460px !important; /* Ширина увеличивается */
+    height: 300px !important; /* Высота увеличивается */
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Мягкое приглушение остальных фоток, когда одна из них открыта крупным планом */
+.simple-projects-scroll-wrapper:hover .simple-projects-card:not(:hover) {
+    opacity: 0.4 !important; /* Все соседние карточки аккуратно тухнут в тень */
+    transform: scale(0.95) !important; /* И слегка уменьшаются */
+}
+
+.simple-projects-card img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
+
+/* Адаптивность под мобильные телефоны */
+@media (max-width: 768px) {
+    .simple-projects-card {
+        flex: 0 0 75% !important;
+        height: 220px !important;
+    }
+    .simple-projects-card:hover {
+        flex: 0 0 85% !important;
+        height: 250px !important;
+    }
+}
+
+/* ==========================================================================
+   💎 СТИЛИ МОДАЛЬНОГО ОКНА УСПЕХА 
+========================================================================== */
+
+/* Подложка на весь экран */
+.premium-success-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: rgba(5, 8, 15, 0.85) !important; /* Угольное размытое премиум-затемнение */
+    backdrop-filter: blur(8px) !important;
+    z-index: 9999999 !important; /* Намертво перекроет весь сайт сверху */
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    
+    /* Изначально окно полностью невидимо */
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}
+
+/* 🔥 Класс-триггер, который включит JS при успешной отправке письма Инне */
+.premium-success-overlay.active {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* Сам белый/темный бокс с текстом */
+.premium-success-box {
+    background: #0f172a !important; /* Глубокий slate-фон под стиль сайта */
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 24px !important;
+    padding: 40px 30px !important;
+    max-width: 420px !important;
+    width: 90% !important;
+    text-align: center !important;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8) !important;
+    
+    /* Эффект легкого вылета из глубины */
+    transform: scale(0.9) !important;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}
+
+.premium-success-overlay.active .premium-success-box {
+    transform: scale(1) !important;
+}
+
+/* Стильный зеленый круг с галочкой */
+.success-icon-circle {
+    width: 60px;
+    height: 60px;
+    background: rgba(34, 197, 94, 0.1);
+    border: 2px solid #22c55e;
+    color: #22c55e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 auto 20px auto;
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.2);
+}
+
+.premium-success-box h3 {
+    color: #ffffff !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px !important;
+    margin: 0 0 12px 0 !important;
+    text-transform: uppercase !important;
+}
+
+.premium-success-box p {
+    color: #94a3b8 !important; /* Твой приглушенный серебряный */
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
+    margin: 0 !important;
+}
+
+/* Компактный центрированный футер для смартфонов */
+@media (max-width: 768px) {
+    .main-footer {
+        padding: 30px 20px !important;
+    }
+
+    .footer-row {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 20px !important;
+        padding: 0 !important;
+        text-align: center !important;
+    }
+
+    .footer-left {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 6px !important;
+    }
+
+    .footer-left .logo-container {
+        transform: scale(0.9) !important;
+        transform-origin: center !important;
+    }
+
+    .footer-copyright {
+        white-space: normal !important;
+        font-size: 12px !important;
+    }
+
+    .footer-center,
+    .footer-right {
+        width: 100% !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 10px !important;
+        font-size: 14px !important;
+    }
+
+    .footer-center > div,
+    .footer-right > div {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+    }
+
+    .footer-phone {
+        font-size: 16px !important;
+    }
+}
+
+

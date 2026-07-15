@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Полный каталог продукции | Центр Кирпича</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+       <!--ШАПКА -->
+    <header class="glass-header">
+    <a href="index.html" class="logo-container" style="text-decoration: none !important;">
+    <img src="img/logo-icon.webp" alt="Центр Кирпича" class="header-logo-img">
+    <div class="logo-text-block">
+        <div class="logo">ЦЕНТР<span>КИРПИЧА</span></div>
+        <div class="logo-city">Иркутск</div>
+    </div>
+</a>
+   <nav class="header-nav">
+    <ul class="header-nav-menu">
+        <li><a href="catalog.html">Каталог</a></li>
+        <li><a href="production.html">Производители</a></li>
+        <li><a href="objects.html">Наши проекты</a></li>
+        <li><a href="info.html">ПОКУПАТЕЛЯМ</a></li>
+        <li><a href="about.html">О компании</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+    </ul>
+</nav>
+    <div class="header-contacts">
+        <a href="tel:+73952707087" class="phone-link">+7 (3952) 707-087</a>
+        </div>
+        <div class="burger-menu-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</header>
+
+    <!-- СЕКЦИЯ ПОЛНОГО КАТАЛОГА -->
+    <section class="premium-catalog-section" style="padding-top: 140px !important;">
+        <div class="section-title">
+            <h2>Полный каталог продукции</h2>
+            <p>Здесь собран весь ассортимент кирпича, клинкера, ригеля и материалов для любых строительных задач</p>
+        </div>
+
+        <!-- ЖИВОЙ СУПЕР-ПОИСК -->
+        <div class="catalog-search-wrapper">
+         <input type="text" id="catalogSearchInput" placeholder="Поиск кирпича по названию, бренду или характеристикам...">
+          <span class="search-clear-icon" id="clearSearchBtn">&times;</span>
+        </div>
+
+        <!-- КНОПКИ-ФИЛЬТРЫ -->
+        <div class="catalog-filters-panel">
+          <button class="filter-tag-btn active" data-target="all">Все виды</button>
+          <button class="filter-tag-btn" data-target="recke">"RECKE BRICKEREI"</button>
+          <button class="filter-tag-btn" data-target="modformat">Modformat</button>
+          <button class="filter-tag-btn" data-target="zhelez">ЖЕЛЕЗНОГОРСКИЙ КИРПИЧ</button>
+          <button class="filter-tag-btn" data-target="oskol">Старооскольский кирпич</button>
+          <button class="filter-tag-btn" data-target="akbars">Ригельный 500</button>
+          <button class="filter-tag-btn" onclick="window.open('https://xn----gtbdjcdjxigwf.xn--p1ai/klinkerniy-kirpich/', '_blank');">"ДОНСКИЕ ЗОРИ" РУЧНАЯ ФОРМОВКА</button>
+          <button class="filter-tag-btn" data-target="bavar">Баварская кладка "Пятый Элемент"</button>
+          <button class="filter-tag-btn" data-target="plinfa">Plinfa</button>
+          <button class="filter-tag-btn" data-target="flash">Флэш Графит</button>
+          <button class="filter-tag-btn" data-target="tsegla">Плитка "Tsegla"</button>
+     </div>
+     <!-- БАННЕР ХРАНЕНИЯ  -->
+    <div class="premium-storage-banner">
+        <div class="storage-banner-glow"></div>
+        <div class="storage-banner-content">
+            <span class="storage-banner-icon">❄</span>
+            <div class="storage-banner-text">
+                <h3>БЕСПЛАТНОЕ ХРАНЕНИЕ ОПЛАЧЕННОГО КИРПИЧА У НАС НА СКЛАДАХ</h3>
+                <p>Зафиксируйте выгодную цену сейчас — забирайте продукцию по мере готовности строительного объекта</p>
+            </div>
+        </div>
+    </div>
+        <div class="category-premium-description" id="categoryDescBox"></div>
+        <!-- Сетка, в которую робот сам выведет хоть 1000 товаров из файла script.js -->
+        <div class="showcase-grid" id="catalogRenderBox"></div>
+    </section>
+
+    <!-- Подключаем наш общий файл логики -->
+    <script src="script.js"></script>
+   <!-- Правильный скрипт для каталога: заставляет робота нарисовать сетку товаров -->
+      <!-- 2. Короткий управляющий скрипт СТРОГО для каталога -->
+     <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Проверяем, что функция-рендер в общем script.js существует
+            if (typeof renderCatalogCards === 'function') {
+                // Пулей читаем наш 1С-файл данных products.json
+                fetch('products.json')
+                    .then(response => {
+                        if (!response.ok) throw new Error('Файл products.json не найден на сервере!');
+                        return response.json();
+                    })
+                    .then(bricksData => {
+                        // Заставляем робота нарисовать все 156 кирпичей из базы!
+                        renderCatalogCards(bricksData);
+                    })
+                    .catch(error => console.error("Ошибка загрузки базы каталога:", error));
+            }
+        });
+    </script>
+    <!-- 3.-ФУТЕР КАТАЛОГА -->
+        <footer class="main-footer">
+    <div class="footer-row">
+        
+        <div class="footer-left">
+            <a href="index.html" class="logo-container">
+                <div class="logo">ЦЕНТР<span>КИРПИЧА</span></div>
+            </a>
+            <span class="footer-copyright">© 2026. Все права защищены</span>
+        </div>
+
+        <div class="footer-center">
+            <div><span>📍</span> г. Иркутск, Набережная Иркута 21</div>
+            <div><span>⏰</span> Пн-Пт: 09:00—18:00 | Сб: 10:00—15:00</div>
+        </div>
+
+        <div class="footer-right">
+            <div><span>✉</span> <a href="mailto:inna@centrk.ru">inna@centrk.ru</a></div>
+            <div class="footer-socials">
+                <span>📞</span>
+                <a href="tel:+73952707087" class="footer-phone">+7 (3952) 707-087</a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+<button type="button" id="scrollUpBtn" style="position: fixed; right: 30px; bottom: 30px; width: 45px; height: 45px; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.1); color: #ffffff; font-size: 18px; font-weight: bold; border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 9999; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);" onmouseover="this.style.background='rgba(225, 29, 72, 0.2)'; this.style.borderColor='#e11d48'; this.style.color='#e11d48';" onmouseout="this.style.background='rgba(15, 23, 42, 0.6)'; this.style.borderColor='rgba(255, 255, 255, 0.1)'; this.style.color='#ffffff';">↑</button>
+</body>
+</html>
