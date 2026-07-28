@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Карточка товара | Центр Кирпича</title>
+    <meta
+      name="description"
+      content="Характеристики, цена, наличие и расчёт сметы для кирпича в Центре Кирпича."
+    />
+    <link
+      rel="canonical"
+      id="pageCanonical"
+      href="https://centrk.ru/product.html"
+    />
+    <meta property="og:type" content="product" />
+    <meta property="og:title" id="ogTitle" content="Кирпич | Центр Кирпича" />
+    <meta
+      property="og:description"
+      id="ogDescription"
+      content="Характеристики, цена и наличие кирпича."
+    />
+    <meta
+      property="og:url"
+      id="ogUrl"
+      content="https://centrk.ru/product.html"
+    />
+    <meta
+      property="og:image"
+      id="ogImage"
+      content="https://centrk.ru/img/hero-slide-1.webp"
+    />
+    <meta property="og:locale" content="ru_RU" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ШАПКА -->
+    <header class="glass-header">
+      <div class="header-main-row">
+        <a href="index.html" class="logo-container">
+          <img
+            src="img/logo-icon.webp"
+            alt="Центр Кирпича"
+            class="header-logo-img"
+          />
+          <div class="logo-text-block">
+            <div class="logo">ЦЕНТР<span>КИРПИЧА</span></div>
+            <div class="logo-city">Иркутск</div>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <!-- СЕКЦИЯ СТРАНИЦЫ ТОВАРА (Клик мимо карточки возвращает в каталог) -->
+    <section class="product-page-wrapper" id="productPageOverlay">
+      <div class="product-container-ice" id="productCardBody">
+        <button
+          id="productCloseBtn"
+          class="product-close-btn"
+          aria-label="Закрыть"
+        >
+          &times;
+        </button>
+        <!-- Левая колонка: АВТО-ФОТО ТОВАРА -->
+        <div class="product-visual-side">
+          <div class="product-main-photo-box">
+            <div class="brick-texture-overlay"></div>
+
+            <!-- ИСПРАВЛЕНО: Убедитесь, что тут стоит именно этот тег id="prodImg" -->
+            <img
+              src=""
+              alt=""
+              id="prodImg"
+              class="product-page-real-photo"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'block';
+              "
+            />
+            <span class="product-fallback-big-icon" style="display: none"
+              >🧱</span
+            >
+          </div>
+        </div>
+
+        <!-- Правая колонка: Полные параметры и характеристики -->
+        <div class="product-details-side">
+          <span class="product-page-meta" id="prodMeta">Загрузка...</span>
+          <h1 id="prodTitle">Загрузка наименования...</h1>
+
+          <!-- ДОБАВИЛИ ВЫВОД ЦЕНЫ ВНУТРЬ КАРТОЧКИ -->
+          <div
+            class="catalog-brick-price-tag"
+            id="prodPrice"
+            style="font-size: 26px !important; margin: 10px 0 20px 0 !important"
+          >
+            0 ₽
+          </div>
+
+          <p class="product-page-desc" id="prodDesc">Загрузка описания...</p>
+
+          <!-- ОФИЦИАЛЬНАЯ ТАБЛИЦА ТЕХПАСПОРТА ЗАВОДА -->
+          <div class="product-specs-table">
+            <div class="table-row">
+              <span>Размер, мм</span> <strong id="prodSize">—</strong>
+            </div>
+            <div class="table-row">
+              <span>Формат кирпича</span> <strong id="prodFormat">—</strong>
+            </div>
+            <div class="table-row">
+              <span>Морозостойкость, F</span> <strong id="prodFrost">—</strong>
+            </div>
+            <div class="table-row">
+              <span>Водопоглощение, %</span> <strong id="prodWater">—</strong>
+            </div>
+            <div class="table-row">
+              <span>Поверхность лицевая</span>
+              <strong id="prodSurface">—</strong>
+            </div>
+            <div class="table-row">
+              <span>Производитель</span>
+              <strong id="prodBrand">Завод-партнер</strong>
+            </div>
+            <div class="table-row">
+              <span>Остаток на складе</span> <strong id="prodStock">—</strong>
+            </div>
+          </div>
+
+          <a
+            href="javascript:void(0);"
+            class="product-order-submit"
+            id="product-lead-trigger"
+            >РАССЧИТАТЬ СМЕТУ</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+
+    <!-- 🔥 ИСПРАВЛЕНО НАМЕРТВО: Кнопка наверх на чистом классе без инлайн-грязи! -->
+    <button type="button" id="scrollUpBtn" class="scroll-up-btn">↑</button>
+  </body>
+</html>
