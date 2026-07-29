@@ -26,7 +26,7 @@ function escapeHtml(value) {
   );
 }
 
-function fetchProducts() {
+function fetchProductsFromApi() {
   return fetch("/api/products")
     .then((response) => {
       if (!response.ok)
@@ -36,6 +36,21 @@ function fetchProducts() {
     .then((products) => {
       if (!Array.isArray(products))
         throw new Error("Сервер вернул некорректный каталог");
+      return products;
+    });
+}
+
+function fetchProducts() {
+  const loadStaticCatalog = () =>
+    fetch("products.json").then((response) => {
+      if (!response.ok) throw new Error(`Catalog unavailable: ${response.status}`);
+      return response.json();
+    });
+
+  return fetchProductsFromApi()
+    .catch(loadStaticCatalog)
+    .then((products) => {
+      if (!Array.isArray(products)) throw new Error("Invalid catalog data");
       return products;
     });
 }
