@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Полный каталог продукции | Центр Кирпича</title>
+    <meta
+      name="description"
+      content="Каталог облицовочного кирпича, клинкера, ригеля и керамических блоков в Иркутске. Актуальные цены, остатки и расчёт сметы."
+    />
+    <link rel="canonical" href="https://centrk.ru/catalog.html" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Каталог кирпича и строительных материалов | Центр Кирпича"
+    />
+    <meta
+      property="og:description"
+      content="Выберите кирпич, посмотрите характеристики, цену и наличие на складе."
+    />
+    <meta property="og:url" content="https://centrk.ru/catalog.html" />
+    <meta
+      property="og:image"
+      content="https://centrk.ru/img/hero-slide-1.webp"
+    />
+    <meta property="og:locale" content="ru_RU" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="shop-header">
+      <div class="shop-topline">
+        <span
+          >Иркутск · поставки по Иркутской области, Бурятии и Забайкалью</span
+        ><a href="contacts.html">Шоу-рум и контакты</a>
+      </div>
+      <div class="shop-mainline">
+        <a href="index.html" class="shop-logo"
+          ><img src="img/logo-icon.webp" alt="Центр Кирпича" /><span
+            >ЦЕНТР<br /><strong>КИРПИЧА</strong></span
+          ></a
+        >
+        <a class="shop-catalog-button" href="catalog.html">Каталог продукции</a>
+        <nav class="shop-nav">
+          <a href="production.html">Производители</a
+          ><a href="objects.html">Объекты</a><a href="info.html">Покупателям</a
+          ><a href="about.html">О компании</a>
+        </nav>
+        <div class="shop-phone">
+          <a href="tel:+73952707087">+7 (3952) 707-087</a
+          ><span>Пн–Сб, 09:00–18:00</span>
+        </div>
+      </div>
+      <nav class="shop-category-nav">
+        <a href="catalog.html">Облицовочный кирпич</a
+        ><a href="catalog.html">Клинкерный кирпич</a
+        ><a href="catalog.html">Ригельный кирпич</a
+        ><a href="catalog.html">Ручная формовка</a
+        ><a href="catalog.html">Кирпичная плитка</a
+        ><a href="info.html">Доставка и оплата</a>
+      </nav>
+    </header>
+    <!-- СЕКЦИЯ ПОЛНОГО КАТАЛОГА -->
+    <section class="premium-catalog-section shop-catalog-page">
+      <div class="section-title">
+        <p class="catalog-page-kicker">Центр Кирпича / Каталог</p>
+        <h1>Полный каталог продукции</h1>
+        <p>
+          Здесь собран весь ассортимент кирпича, клинкера, ригеля и материалов
+          для любых строительных задач
+        </p>
+      </div>
+      <!-- ПОИСК -->
+      <div class="catalog-search-wrapper">
+        <input
+          type="text"
+          id="catalogSearchInput"
+          placeholder="Поиск кирпича по названию, бренду или характеристикам..."
+        />
+        <button
+          class="search-clear-icon"
+          id="clearSearchBtn"
+          type="button"
+          aria-label="Очистить поиск"
+        >&times;</button>
+      </div>
+      <!-- КНОПКИ-ФИЛЬТРЫ -->
+      <div class="catalog-filters-panel">
+        <button class="filter-tag-btn active" data-target="all">
+          Все виды
+        </button>
+        <button class="filter-tag-btn" data-target="recke">
+          "RECKE BRICKEREI"
+        </button>
+        <button class="filter-tag-btn" data-target="modformat">
+          Modformat
+        </button>
+        <button class="filter-tag-btn" data-target="zhelez">
+          ЖЕЛЕЗНОГОРСКИЙ КИРПИЧ
+        </button>
+        <button class="filter-tag-btn" data-target="oskol">
+          Старооскольский кирпич
+        </button>
+        <button
+          class="filter-tag-btn"
+          onclick="
+            window.open(
+              'https://xn----gtbdjcdjxigwf.xn--p1ai/klinkerniy-kirpich/',
+              '_blank',
+            )
+          "
+        >
+          "ДОНСКИЕ ЗОРИ" РУЧНАЯ ФОРМОВКА
+        </button>
+        <button class="filter-tag-btn" data-target="bavar">
+          Баварская кладка "Пятый Элемент"
+        </button>
+        <button class="filter-tag-btn" data-target="plinfa">Plinfa</button>
+        <button class="filter-tag-btn" data-target="flash">Флэш Графит</button>
+      </div>
+      <!-- БАННЕР ХРАНЕНИЯ  -->
+      <div class="premium-storage-banner">
+        <div class="storage-banner-glow"></div>
+        <div class="storage-banner-content">
+          <span class="storage-banner-icon">📦</span>
+          <div class="storage-banner-text">
+            <h3>БЕСПЛАТНОЕ ХРАНЕНИЕ ОПЛАЧЕННОГО КИРПИЧА</h3>
+            <p>
+              Храним заказ на охраняемом складе до готовности вашего объекта —
+              забирайте продукцию тогда, когда удобно вам
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="category-premium-description" id="categoryDescBox"></div>
+      <!-- Сетка, в которую робот сам выведет хоть 1000 товаров из файла script.js -->
+      <div class="showcase-grid" id="catalogRenderBox"></div>
+    </section>
+
+    <!-- Подключаем наш общий файл логики -->
+    <script src="script.js"></script>
+
+    <script src="catalog-init.js"></script>
+    <!-- 3.-ФУТЕР КАТАЛОГА -->
+    <footer class="main-footer">
+      <div class="footer-row">
+        <div class="footer-left">
+          <a href="index.html" class="logo-container">
+            <div class="logo">ЦЕНТР<span>КИРПИЧА</span></div>
+          </a>
+          <span class="footer-copyright">© 2026. Все права защищены</span>
+        </div>
+
+        <div class="footer-center">
+          <div><span>📍</span> г. Иркутск, Набережная Иркута 21</div>
+          <div><span>⏰</span> Пн-Пт: 09:00—18:00 | Сб–Вс: выходной</div>
+        </div>
+
+        <div class="footer-right">
+          <div>
+            <span>✉</span> <a href="mailto:inna@centrk.ru">inna@centrk.ru</a>
+          </div>
+          <div class="footer-socials">
+            <span>📞</span>
+            <a href="tel:+73952707087" class="footer-phone"
+              >+7 (3952) 707-087</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+    <button
+      type="button"
+      id="scrollUpBtn"
+      style="
+        position: fixed;
+        right: 30px;
+        bottom: 30px;
+        width: 45px;
+        height: 45px;
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 9999;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      "
+    >
+      ↑
+    </button>
+  </body>
+</html>
