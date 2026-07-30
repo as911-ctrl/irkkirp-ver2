@@ -68,12 +68,12 @@
               class="project-video-card"
               type="button"
               data-embed="https://rutube.ru/play/embed/b87e906c5f9367d55374d21134d27b49?isfulltab=true"
-              data-poster="img/object-highrise.webp"
+              data-poster="img/video-center-preview.webp"
               data-title="Фасад жилого комплекса"
               data-description="Подбор облицовочного кирпича, раскладка фасада и поставка материала на объект."
             >
               <img
-                src="img/object-highrise.webp"
+                src="img/video-center-preview.webp"
                 alt="Фасад жилого комплекса"
               /><span class="project-play">▶</span
               ><span>Фасад жилого комплекса</span>
@@ -82,11 +82,11 @@
               class="project-video-card"
               type="button"
               data-embed="https://rutube.ru/play/embed/77e00e635ea409b58cf892c45f7b0c98?isfulltab=true"
-              data-poster="img/object-2.webp"
+              data-poster="img/video-center-preview.webp"
               data-title="Загородная резиденция"
               data-description="История выбора материала и работа с архитектурными деталями частного дома."
             >
-              <img src="img/object-2.webp" alt="Загородная резиденция" /><span
+              <img src="img/video-center-preview.webp" alt="Загородная резиденция" /><span
                 class="project-play"
                 >▶</span
               ><span>Загородная резиденция</span>
@@ -95,12 +95,12 @@
               class="project-video-card"
               type="button"
               data-embed="https://rutube.ru/play/embed/dcdf4ff188ef6aa440cbd6610d06910f?isfulltab=true"
-              data-poster="img/project-brick-house.webp"
+              data-poster="img/video-center-preview.webp"
               data-title="Дом в лесном окружении"
               data-description="Живой объект: фактура кирпича, природный свет и аккуратная кладка."
             >
               <img
-                src="img/project-brick-house.webp"
+                src="img/video-center-preview.webp"
                 alt="Дом в лесном окружении"
               /><span class="project-play">▶</span
               ><span>Дом в лесном окружении</span>
@@ -109,12 +109,12 @@
               class="project-video-card"
               type="button"
               data-embed="https://rutube.ru/play/embed/03b8d242bb3eeff46262b2a29173a5ea?isfulltab=true"
-              data-poster="img/project-clinker-cottage.webp"
+              data-poster="img/video-center-preview.webp"
               data-title="Клинкерный коттедж"
               data-description="Видеообзор современного дома с клинкерной отделкой фасада."
             >
               <img
-                src="img/project-clinker-cottage.webp"
+                src="img/video-center-preview.webp"
                 alt="Клинкерный коттедж"
               /><span class="project-play">▶</span
               ><span>Клинкерный коттедж</span>
@@ -337,10 +337,6 @@
           allow="autoplay; encrypted-media; picture-in-picture"
           allowfullscreen
         ></iframe>
-        <div class="projects-video-empty" id="projectVideoEmpty" hidden>
-          <span>▶</span>
-          <p>Видео появится здесь после загрузки ролика.</p>
-        </div>
         <div class="projects-modal-copy">
           <p class="projects-eyebrow" id="projectModalType">Фотография</p>
           <h2 id="projectModalTitle"></h2>
@@ -365,6 +361,22 @@
         const type = document.getElementById("projectModalType");
         let activeItems = [];
         let activeIndex = 0;
+        let savedScrollY = 0;
+        const lockScroll = () => {
+          savedScrollY = window.scrollY;
+          document.documentElement.classList.add("video-modal-open");
+          document.body.classList.add("video-modal-open");
+          document.body.style.setProperty(
+            "--video-modal-scroll-y",
+            `-${savedScrollY}px`,
+          );
+        };
+        const unlockScroll = () => {
+          document.documentElement.classList.remove("video-modal-open");
+          document.body.classList.remove("video-modal-open");
+          document.body.style.removeProperty("--video-modal-scroll-y");
+          window.scrollTo(0, savedScrollY);
+        };
         const render = () => {
           const item = activeItems[activeIndex];
           const source = item.dataset.embed;
@@ -379,13 +391,13 @@
           render();
           modal.hidden = false;
           modal.setAttribute("aria-hidden", "false");
-          document.body.style.overflow = "hidden";
+          lockScroll();
         };
         const close = () => {
           embed.removeAttribute("src");
           modal.hidden = true;
           modal.setAttribute("aria-hidden", "true");
-          document.body.style.overflow = "";
+          unlockScroll();
         };
         document
           .querySelectorAll(".project-video-card")

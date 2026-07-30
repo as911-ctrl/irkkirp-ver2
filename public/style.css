@@ -5295,7 +5295,8 @@ body:not(.shop-home) .glass-header .logo span {
     overflow-x: hidden;
   }
   .reference-rail,
-  .rail-quick-menu {
+  .rail-quick-menu,
+  .rail-search-dialog {
     display: none !important;
   }
 }
@@ -6932,28 +6933,6 @@ body.objects-page .projects-editorial {
   height: min(56.25vw, calc(100vh - 230px));
   border: 0;
 }
-.projects-video-empty {
-  min-height: min(52vw, 450px);
-  display: grid;
-  place-content: center;
-  gap: 14px;
-  background: #171717;
-  color: #fff;
-  text-align: center;
-}
-.projects-video-empty span {
-  margin: auto;
-  width: 56px;
-  height: 56px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #fff;
-  border-radius: 50%;
-}
-.projects-video-empty p {
-  margin: 0;
-  font-size: 15px;
-}
 .projects-modal-copy {
   padding: 22px 26px 26px;
 }
@@ -7140,8 +7119,14 @@ body.videos-page .video-archive {
   transform: scale(1.025);
   box-shadow: 0 0 0 3px #fff, 0 7px 18px rgba(0, 0, 0, 0.22);
 }
-.video-modal-open {
+html.video-modal-open,
+body.video-modal-open {
   overflow: hidden;
+}
+body.video-modal-open {
+  position: fixed;
+  top: var(--video-modal-scroll-y, 0);
+  width: 100%;
 }
 .video-modal {
   position: fixed;

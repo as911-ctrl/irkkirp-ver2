@@ -531,19 +531,15 @@
           </div>
           <div class="video-gallery-viewport">
             <div class="video-gallery-track" id="videoGalleryTrack">
-              <a href="videos.html"
-                ><img src="img/1.webp" alt="Видео компании 1" /><span
-                  >▶</span
-                ></a
-              ><a href="videos.html"
-                ><img src="img/2.webp" alt="Видео компании 2" /><span
-                  >▶</span
-                ></a
-              ><a href="videos.html"
-                ><img src="img/3.webp" alt="Видео компании 3" /><span
-                  >▶</span
-                ></a
-              >
+              <a class="video-home-card" href="#videoHomeModal" data-video-embed="https://rutube.ru/play/embed/77e00e635ea409b58cf892c45f7b0c98?isfulltab=true">
+                <img src="img/video-center-preview.webp" alt="Видео Центра Кирпича" /><span>▶</span>
+              </a>
+              <a class="video-home-card" href="#videoHomeModal" data-video-embed="https://rutube.ru/play/embed/dcdf4ff188ef6aa440cbd6610d06910f?isfulltab=true">
+                <img src="img/video-center-preview.webp" alt="Видео Центра Кирпича" /><span>▶</span>
+              </a>
+              <a class="video-home-card" href="#videoHomeModal" data-video-embed="https://rutube.ru/play/embed/03b8d242bb3eeff46262b2a29173a5ea?isfulltab=true">
+                <img src="img/video-center-preview.webp" alt="Видео Центра Кирпича" /><span>▶</span>
+              </a>
             </div>
           </div>
           <a href="videos.html" class="gallery-all-button"
@@ -984,6 +980,14 @@
       </div>
     </div>
 
+    <div class="video-modal" id="videoHomeModal" aria-hidden="true" hidden>
+      <button class="video-modal-close" type="button" aria-label="Закрыть">×</button>
+      <button class="video-modal-arrow video-modal-prev" type="button" aria-label="Предыдущее видео">←</button>
+      <div class="video-modal-frame">
+        <iframe id="videoHomeEmbed" title="Видео Центра Кирпича" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <button class="video-modal-arrow video-modal-next" type="button" aria-label="Следующее видео">→</button>
+    </div>
     <script src="script.js"></script>
 
     <button

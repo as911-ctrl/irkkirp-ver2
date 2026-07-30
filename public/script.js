@@ -1604,6 +1604,75 @@ document.addEventListener("DOMContentLoaded", () => {
     document
       .getElementById("videoNext")
       ?.addEventListener("click", () => showVideos(videoIndex + 1));
+
+    const homeVideoModal = document.getElementById("videoHomeModal");
+    const homeVideoEmbed = document.getElementById("videoHomeEmbed");
+    const homeVideoCards = Array.from(
+      videoTrack.querySelectorAll(".video-home-card"),
+    );
+    let homeVideoIndex = 0;
+    let homeVideoScrollY = 0;
+
+    const lockHomeVideoScroll = () => {
+      homeVideoScrollY = window.scrollY;
+      document.documentElement.classList.add("video-modal-open");
+      document.body.classList.add("video-modal-open");
+      document.body.style.setProperty(
+        "--video-modal-scroll-y",
+        `-${homeVideoScrollY}px`,
+      );
+    };
+
+    const unlockHomeVideoScroll = () => {
+      document.documentElement.classList.remove("video-modal-open");
+      document.body.classList.remove("video-modal-open");
+      document.body.style.removeProperty("--video-modal-scroll-y");
+      window.scrollTo(0, homeVideoScrollY);
+    };
+
+    const showHomeVideo = (index) => {
+      if (!homeVideoCards.length || !homeVideoEmbed) return;
+      homeVideoIndex = (index + homeVideoCards.length) % homeVideoCards.length;
+      const source = homeVideoCards[homeVideoIndex].dataset.videoEmbed;
+      homeVideoEmbed.src = `${source}&autoplay=1`;
+    };
+
+    const closeHomeVideo = () => {
+      if (!homeVideoModal) return;
+      homeVideoEmbed?.removeAttribute("src");
+      homeVideoModal.hidden = true;
+      homeVideoModal.setAttribute("aria-hidden", "true");
+      unlockHomeVideoScroll();
+    };
+
+    if (homeVideoModal && homeVideoCards.length) {
+      homeVideoCards.forEach((card, index) => {
+        card.addEventListener("click", (event) => {
+          event.preventDefault();
+          showHomeVideo(index);
+          homeVideoModal.hidden = false;
+          homeVideoModal.setAttribute("aria-hidden", "false");
+          lockHomeVideoScroll();
+        });
+      });
+      homeVideoModal
+        .querySelector(".video-modal-close")
+        ?.addEventListener("click", closeHomeVideo);
+      homeVideoModal
+        .querySelector(".video-modal-prev")
+        ?.addEventListener("click", () => showHomeVideo(homeVideoIndex - 1));
+      homeVideoModal
+        .querySelector(".video-modal-next")
+        ?.addEventListener("click", () => showHomeVideo(homeVideoIndex + 1));
+      homeVideoModal.addEventListener("click", (event) => {
+        if (event.target === homeVideoModal) closeHomeVideo();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !homeVideoModal.hidden) {
+          closeHomeVideo();
+        }
+      });
+    }
   }
 
   const photoLightbox = document.getElementById("photoLightbox");

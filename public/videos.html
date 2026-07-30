@@ -45,12 +45,12 @@
             class="video-archive-cover"
             type="button"
             data-embed="https://rutube.ru/play/embed/b87e906c5f9367d55374d21134d27b49?isfulltab=true"
-            data-poster="img/object-highrise.webp"
+            data-poster="img/video-center-preview.webp"
             data-title="Кирпич в Иркутске"
             data-description="Видео Центра Кирпича о материалах, ассортименте и подборе решения для вашего объекта."
             aria-label="Открыть видео: Кирпич в Иркутске"
           >
-            <img src="img/object-highrise.webp" alt="Кирпич в Иркутске" />
+            <img src="img/video-center-preview.webp" alt="Кирпич в Иркутске" />
             <span class="video-archive-play" aria-hidden="true">▶</span>
           </button>
           <div class="video-archive-copy">
@@ -69,12 +69,12 @@
             class="video-archive-cover"
             type="button"
             data-embed="https://rutube.ru/play/embed/77e00e635ea409b58cf892c45f7b0c98?isfulltab=true"
-            data-poster="img/object-2.webp"
+            data-poster="img/video-center-preview.webp"
             data-title="Кирпич ручной формовки «Донские зори» в Иркутске"
             data-description="Рассказываем о кирпиче ручной формовки и его применении в выразительных фасадах."
             aria-label="Открыть видео: Кирпич ручной формовки «Донские зори»"
           >
-            <img src="img/object-2.webp" alt="Кирпич ручной формовки «Донские зори»" loading="lazy" />
+            <img src="img/video-center-preview.webp" alt="Кирпич ручной формовки «Донские зори»" loading="lazy" />
             <span class="video-archive-play" aria-hidden="true">▶</span>
           </button>
           <div class="video-archive-copy">
@@ -93,12 +93,12 @@
             class="video-archive-cover"
             type="button"
             data-embed="https://rutube.ru/play/embed/dcdf4ff188ef6aa440cbd6610d06910f?isfulltab=true"
-            data-poster="img/project-brick-house.webp"
+            data-poster="img/video-center-preview.webp"
             data-title="Самые выгодные цены года на кирпич в Иркутске"
             data-description="О специальных условиях, ассортименте и подборе кирпича для вашего строительного проекта."
             aria-label="Открыть видео: Самые выгодные цены года на кирпич в Иркутске"
           >
-            <img src="img/project-brick-house.webp" alt="Самые выгодные цены года на кирпич в Иркутске" loading="lazy" />
+            <img src="img/video-center-preview.webp" alt="Самые выгодные цены года на кирпич в Иркутске" loading="lazy" />
             <span class="video-archive-play" aria-hidden="true">▶</span>
           </button>
           <div class="video-archive-copy">
@@ -117,12 +117,12 @@
             class="video-archive-cover"
             type="button"
             data-embed="https://rutube.ru/play/embed/03b8d242bb3eeff46262b2a29173a5ea?isfulltab=true"
-            data-poster="img/project-clinker-cottage.webp"
+            data-poster="img/video-center-preview.webp"
             data-title="Кладка кирпича евроформат"
             data-description="Видео Центра Кирпича о кладке евроформата и материале для современного фасада."
             aria-label="Открыть видео: Кладка кирпича евроформат"
           >
-            <img src="img/project-clinker-cottage.webp" alt="Кладка кирпича евроформат" loading="lazy" />
+            <img src="img/video-center-preview.webp" alt="Кладка кирпича евроформат" loading="lazy" />
             <span class="video-archive-play" aria-hidden="true">▶</span>
           </button>
           <div class="video-archive-copy">
@@ -166,6 +166,21 @@
         const description = document.getElementById("videoModalDescription");
         const items = Array.from(document.querySelectorAll(".video-archive-cover"));
         let activeIndex = 0;
+        let savedScrollY = 0;
+
+        const lockScroll = () => {
+          savedScrollY = window.scrollY;
+          document.documentElement.classList.add("video-modal-open");
+          document.body.classList.add("video-modal-open");
+          document.body.style.setProperty("--video-modal-scroll-y", `-${savedScrollY}px`);
+        };
+
+        const unlockScroll = () => {
+          document.documentElement.classList.remove("video-modal-open");
+          document.body.classList.remove("video-modal-open");
+          document.body.style.removeProperty("--video-modal-scroll-y");
+          window.scrollTo(0, savedScrollY);
+        };
 
         const render = () => {
           const item = items[activeIndex];
@@ -181,14 +196,14 @@
           render();
           modal.hidden = false;
           modal.setAttribute("aria-hidden", "false");
-          document.body.classList.add("video-modal-open");
+          lockScroll();
         };
 
         const close = () => {
           embed.removeAttribute("src");
           modal.hidden = true;
           modal.setAttribute("aria-hidden", "true");
-          document.body.classList.remove("video-modal-open");
+          unlockScroll();
         };
 
         items.forEach((item, index) => {
